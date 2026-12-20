@@ -1,10 +1,10 @@
 let ready = null;
 function start(module) {
   ready = (async () => {
-    const glue = await import(new URL('evergreen_gpu_wasm.js', import.meta.url).href);
+    const glue = await import(new URL(`evergreen_gpu_wasm.js${new URL(import.meta.url).search}`, import.meta.url).href);
     let source = module;
     if (!source) {
-      const res = await fetch(new URL('evergreen_gpu_wasm_bg.wasm', import.meta.url));
+      const res = await fetch(new URL(`evergreen_gpu_wasm_bg.wasm${new URL(import.meta.url).search}`, import.meta.url));
       if (!res.ok) throw new Error(`gpu wasm: HTTP ${res.status}`);
       source = await res.arrayBuffer();
     }

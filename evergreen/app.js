@@ -1,3 +1,4 @@
+const V = new URL(import.meta.url).search;
 const KEY = 'evergreen:v1';
 const MAX_CHECKINS = 400;
 const DRAW = { young: 600, old: 3000 };
@@ -79,8 +80,8 @@ function exampleCheckins() {
 let rules = null;
 async function loadRules() {
   if (rules) return rules;
-  const glue = await import('./scene/evergreen_scene_wasm.js');
-  const res = await fetch(new URL('./scene/evergreen_scene_wasm_bg.wasm', import.meta.url));
+  const glue = await import(`./scene/evergreen_scene_wasm.js${V}`);
+  const res = await fetch(new URL(`./scene/evergreen_scene_wasm_bg.wasm${V}`, import.meta.url));
   if (!res.ok) throw new Error(`the forest rules: HTTP ${res.status}`);
   await glue.default({ module_or_path: await res.arrayBuffer() });
   rules = glue;
@@ -124,7 +125,7 @@ function fill(g) {
 }
 async function mount() {
   try {
-    const { mountGpu } = await import('./scene/gpu-bridge.js');
+    const { mountGpu } = await import(`./scene/gpu-bridge.js${V}`);
     const c = $('gl');
     c.classList.add('on');
     let reveal = null;
@@ -161,7 +162,7 @@ async function mount() {
     $('gl').classList.remove('on');
   }
   try {
-    const { mountScene } = await import('./scene/bridge.js');
+    const { mountScene } = await import(`./scene/bridge.js${V}`);
     const c = $('c2');
     c.classList.add('on', 'shown');
     const s = await mountScene(c, {});
@@ -335,7 +336,7 @@ $('sound').addEventListener('click', async () => {
   const b = $('sound');
   try {
     if (!state.sound) {
-      const { mountSoundscape } = await import('./scene/soundscape.js');
+      const { mountSoundscape } = await import(`./scene/soundscape.js${V}`);
       state.sound = await mountSoundscape(state.forest, { enabled: true });
       state.sound.set(true);
     } else {

@@ -1,8 +1,9 @@
 export async function mountGpu(canvas, opts = {}) {
   if (!navigator.gpu) throw new Error('WebGPU is not available');
   const base = new URL(opts.base ?? '.', import.meta.url);
-  const glue = await import(new URL('evergreen_gpu_wasm.js', base).href);
-  const res = await fetch(new URL('evergreen_gpu_wasm_bg.wasm', base));
+  const V = new URL(import.meta.url).search;
+  const glue = await import(new URL(`evergreen_gpu_wasm.js${V}`, base).href);
+  const res = await fetch(new URL(`evergreen_gpu_wasm_bg.wasm${V}`, base));
   if (!res.ok) throw new Error(`gpu wasm: HTTP ${res.status}`);
   const wasmModule = opts.castWorker ? await WebAssembly.compile(await res.arrayBuffer()) : null;
   await glue.default({ module_or_path: wasmModule ?? await res.arrayBuffer() });
@@ -26,7 +27,7 @@ export async function mountGpu(canvas, opts = {}) {
     if (cast.broken) { castHere(); return; }
     if (!cast.worker) {
       try {
-        cast.worker = new Worker(new URL('cast-worker.js', base), { type: 'module' });
+        cast.worker = new Worker(new URL(`cast-worker.js${V}`, base), { type: 'module' });
         cast.worker.postMessage({ init: wasmModule });
         cast.worker.onmessage = (e) => {
           const { order: done, bytes, error } = e.data || {};

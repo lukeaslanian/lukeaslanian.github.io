@@ -1,7 +1,8 @@
 export async function mountScene(canvas, opts = {}) {
   const base = new URL(opts.base ?? '.', import.meta.url);
-  const glue = await import(new URL('evergreen_scene_wasm.js', base).href);
-  const res = await fetch(new URL('evergreen_scene_wasm_bg.wasm', base));
+  const V = new URL(import.meta.url).search;
+  const glue = await import(new URL(`evergreen_scene_wasm.js${V}`, base).href);
+  const res = await fetch(new URL(`evergreen_scene_wasm_bg.wasm${V}`, base));
   if (!res.ok) throw new Error(`scene wasm: HTTP ${res.status}`);
   await glue.default({ module_or_path: await res.arrayBuffer() });
   const view = new glue.SceneView();
