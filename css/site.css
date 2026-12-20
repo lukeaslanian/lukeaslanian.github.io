@@ -1,0 +1,47 @@
+/* Fonts, served from this site: Newsreader for reading, Fraunces for the name (at the top too). */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(/fonts/newsreader.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/fraunces-name.woff2) format("woff2"); }
+
+/* Three themes: matcha (Prescott green, lavender links), lavender (the inverse), and dark. */
+html, html[data-theme="matcha"] {
+  --bg: #bec9b7; --text: #1f281a; --name: #2f4419; --link: #3a2b80; --line: #8f7ad3;
+  --hover: #2c4a14; --ring: #a08ddc; }
+html[data-theme="lavender"] {
+  --bg: #d8cff0; --text: #231f33; --name: #352a70; --link: #284d14; --line: #7fa858;
+  --hover: #3a2b80; --ring: #9dbd7c; }
+html[data-theme="dark"] {
+  --bg: #1d241d; --text: #e6ebde; --name: #c9dea6; --link: #d6caf8; --line: #8f7ad3;
+  --hover: #c9dea6; --ring: #8f7ad3; }
+
+body { background-color: var(--bg) !important; color: var(--text) !important;
+  font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; }
+nav a { font-family: "Fraunces", Georgia, serif !important; font-weight: 600 !important; }
+h1 { font-family: "Fraunces", Georgia, serif !important; font-weight: 600 !important;
+  color: var(--name) !important; letter-spacing: -0.005em; cursor: pointer;
+  margin-bottom: 0.9rem !important; }
+h2 { font-family: "Newsreader", Georgia, serif; font-weight: 400; color: var(--text) !important; }
+footer p { color: var(--text) !important; opacity: .85; }
+svg { color: inherit; }
+img.rounded-full { box-shadow: 0 0 0 4px var(--ring); }
+
+/* Links, clicked or not: the accent with an underline; the main color under the pointer. */
+a:link, a:visited { color: var(--link) !important; text-decoration: none; }
+h2 a:link, h2 a:visited { text-decoration: underline !important; text-decoration-color: var(--line) !important;
+  text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+a:hover, a:focus-visible { color: var(--hover) !important; }
+nav a:link, nav a:visited { color: var(--name) !important; }
+
+/* The theme switcher (it takes the place of the theme's own light/dark button). */
+#appearance-switcher, #appearance-switcher-mobile { display: none !important; }
+.themes { display: inline-flex; gap: 8px; align-items: center; }
+.themes button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--text);
+  opacity: .55; padding: 0; cursor: pointer; transition: opacity .15s ease, transform .15s ease; }
+.themes button:hover, .themes button[aria-pressed="true"] { opacity: 1; transform: scale(1.12); }
+.themes [data-t="matcha"] { background: linear-gradient(135deg, #bec9b7 50%, #a08ddc 50%); }
+.themes [data-t="lavender"] { background: linear-gradient(135deg, #d8cff0 50%, #9dbd7c 50%); }
+.themes [data-t="dark"] { background: linear-gradient(135deg, #1d241d 50%, #c9dea6 50%); }
+
+/* The easter egg: the season, falling, for a few seconds after a tap on the name. */
+#season { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
