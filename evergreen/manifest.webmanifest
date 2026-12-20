@@ -1,0 +1,11 @@
+{
+  "name": "Evergreen",
+  "short_name": "Evergreen",
+  "description": "Your savings, grown as a forest. Your numbers never leave your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#142219",
+  "theme_color": "#142219",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}
