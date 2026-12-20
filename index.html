@@ -3,7 +3,6 @@
 
 <head>
     <meta name="generator" content="Hugo 0.124.1">
-    <script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8" />
 
     <meta http-equiv="content-language" content="en" />
@@ -19,7 +18,7 @@
 
 
 
-    <link rel="canonical" href="/lukeaslanian.com/" />
+    <link rel="canonical" href="https://lukeaslanian.com/" />
 
     <link rel="alternate" type="application/rss+xml" href="/index.xml" title="Luke Aslanian" />
 
@@ -37,6 +36,7 @@
     <link type="text/css" rel="stylesheet"
         href="/css/main.bundle.min.f45ab567066571a138e005c4bc8ab3cdd16644275739c29e1fe97e10c67b3579d18cf90f9b6db688b3af9263efc08d4762c419fe14d61e3c2c28d55e8eac99ec.css"
         integrity="sha512-9Fq1ZwZlcaE44AXEvIqzzdFmRCdXOcKeH&#43;l&#43;EMZ7NXnRjPkPm222iLOvkmPvwI1HYsQZ/hTWHjwsKNVejqyZ7A==" />
+    <link type="text/css" rel="stylesheet" href="/css/custom.css" />
 
 
     <script type="text/javascript"
@@ -47,7 +47,7 @@
 
 
 
-    <script src="/js/zoom.min.js"></script>
+    <script src="/js/zoom.min.js" defer></script>
 
 
 
@@ -66,7 +66,7 @@
     <meta property="og:description"
         content="I am an Armenian American graduate of Cornell University (’22), where I studied Philosophy and was a College Scholar. I currently work at the GPO as a Software Engineer on a variety of modernization projects. Please see my LinkedIn for more details or to reach out." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="//lukeaslanian.com/" />
+    <meta property="og:url" content="https://lukeaslanian.com/" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Luke Aslanian" />
@@ -104,7 +104,6 @@
 
 
 
-    <script src="/lib/jquery/jquery.slim.min.js" integrity=""></script>
 
 
 
@@ -112,31 +111,6 @@
 
     <meta name="theme-color" />
 
-    <style>
-        a:link {
-            color: LightSeaGreen;
-            background-color: transparent;
-            text-decoration: none;
-        }
-
-        a:visited {
-            color: pink;
-            background-color: transparent;
-            text-decoration: none;
-        }
-
-        a:hover {
-            color: red;
-            background-color: transparent;
-            text-decoration: underline;
-        }
-
-        a:active {
-            color: yellow;
-            background-color: transparent;
-            text-decoration: underline;
-        }
-    </style>
 
 </head>
 
@@ -286,7 +260,7 @@
 
 
 
-                    <img class="mb-2 rounded-full h-36 w-36" width="144" height="144" alt="Luke Aslanian"
+                    <img class="mb-2 rounded-full h-36 w-36" width="144" height="144" alt="Luke Aslanian" fetchpriority="high"
                         src="/profile_hu16935d4479281858c1ed17ab807ed7f9_134999_288x288_fill_q75_box_center.jpg" />
 
 
@@ -301,7 +275,7 @@
                         Tauri, Blazor, React, and more. I'm also taking courses towards a Master's in Computer
                         Science from Harvard Extension School in my free time.
                         <br><br>
-                        Some of my side projects: <a href="https://lukeaslanian.com/evergreen/">Evergreen</a>, a
+                        Some of my side projects include <a href="https://lukeaslanian.com/evergreen/">Evergreen</a>, a
                         fun savings app that grows your savings into a 3D forest (Rust and WebGPU); a
                         <a href="https://cola.lukeaslanian.com">Bulk COLA Application &amp; Label Verifier</a> that
                         checks alcohol labels against their TTB COLA applications (Next.js and AI vision models);
@@ -384,11 +358,11 @@
             </div>
             <script>
 
-                mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {
+                addEventListener('DOMContentLoaded', () => mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {
                     margin: 24,
                     background: 'rgba(0,0,0,0.5)',
                     scrollOffset: 0,
-                })
+                }))
 
             </script>
 

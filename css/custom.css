@@ -1,0 +1,52 @@
+/* Pistachio and matcha greens with pastel lavender, over the theme's colors (RGB triplets). */
+:root {
+  --color-neutral: 250, 251, 246;
+  --color-neutral-50: 252, 251, 254;
+  --color-neutral-100: 243, 241, 247;
+  --color-neutral-200: 226, 223, 234;
+  --color-neutral-300: 200, 196, 212;
+  --color-neutral-400: 168, 164, 184;
+  --color-neutral-500: 108, 104, 124;
+  --color-neutral-600: 92, 89, 106;
+  --color-neutral-700: 66, 64, 78;
+  --color-neutral-800: 38, 37, 46;
+  --color-neutral-900: 23, 22, 29;
+  --color-primary-50: 247, 250, 240;
+  --color-primary-100: 236, 243, 222;
+  --color-primary-200: 218, 232, 190;
+  --color-primary-300: 199, 221, 162;
+  --color-primary-400: 178, 207, 136;
+  --color-primary-500: 147, 180, 102;
+  --color-primary-600: 88, 120, 54;
+  --color-primary-700: 72, 99, 44;
+  --color-primary-800: 56, 77, 34;
+  --color-primary-900: 40, 55, 24;
+  --color-secondary-50: 250, 248, 254;
+  --color-secondary-100: 240, 235, 250;
+  --color-secondary-200: 224, 214, 245;
+  --color-secondary-300: 205, 191, 238;
+  --color-secondary-400: 184, 167, 229;
+  --color-secondary-500: 158, 138, 214;
+  --color-secondary-600: 124, 103, 186;
+  --color-secondary-700: 98, 80, 156;
+  --color-secondary-800: 73, 59, 118;
+  --color-secondary-900: 48, 39, 80;
+}
+
+/* The name in a softer, rounded face where the system has one (no font to download). */
+h1 { font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em; }
+
+/* A lavender ring round the photo. */
+img.rounded-full { box-shadow: 0 0 0 4px rgba(var(--color-secondary-300), 0.55); }
+
+/* Links: matcha in light, pistachio in dark, lavender once visited or under the pointer. */
+a:link { color: rgb(var(--color-primary-600)); text-decoration: none; }
+a:visited { color: rgb(var(--color-secondary-600)); text-decoration: none; }
+a:hover, a:focus-visible { color: rgb(var(--color-secondary-600)); text-decoration: underline;
+  text-underline-offset: 3px; }
+a:active { color: rgb(var(--color-secondary-700)); }
+.dark a:link { color: rgb(var(--color-primary-400)); }
+.dark a:visited { color: rgb(var(--color-secondary-300)); }
+.dark a:hover, .dark a:focus-visible { color: rgb(var(--color-secondary-300)); }
+.dark a:active { color: rgb(var(--color-secondary-200)); }
