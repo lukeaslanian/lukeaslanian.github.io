@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#142219">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Your savings, grown as a forest: a tree for every $1,000. Savings you can reach grow the young woods; retirement savings grow the old growth. Your numbers never leave your browser.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Evergreen">
+<title>Evergreen</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+<link rel="modulepreload" href="scene/evergreen_scene_wasm.js">
+<link rel="modulepreload" href="scene/gpu-bridge.js">
+<link rel="modulepreload" href="scene/evergreen_gpu_wasm.js">
+</head>
+<body>
+<canvas id="gl" class="forest"></canvas>
+<canvas id="c2" class="forest"></canvas>
+
+<div id="veil" hidden><div class="sub">Growing your forest…</div></div>
+
+<section id="top" class="card" hidden>
+  <div class="kicker" id="kicker">Evergreen</div>
+  <div class="title" id="stage">Your forest</div>
+  <div class="sub" id="counts"></div>
+  <div class="sub" id="drawn" hidden></div>
+  <div class="note" id="asof"></div>
+</section>
+
+<button id="back" class="btn" hidden>Back to the view</button>
+
+<section id="tree" class="card" hidden>
+  <div class="kicker" id="treekick"></div>
+  <div class="title" id="treename"></div>
+  <div class="sub" id="treenote"></div>
+</section>
+
+<section id="bottom" class="card" hidden>
+  <div class="row" id="views">
+    <button class="btn on" data-view="young">Young woods</button>
+    <button class="btn" data-view="old">Old growth</button>
+    <button class="btn" data-view="aerial">From above</button>
+  </div>
+  <div class="row gap">
+    <button class="btn" id="edit">Update numbers</button>
+    <button class="btn" id="mine" hidden>Grow my own</button>
+    <button class="btn" id="sound">Sound off</button>
+    <a class="btn quiet" href="about.html">About</a>
+  </div>
+</section>
+
+<main id="words" hidden>
+  <div class="kicker">Evergreen</div>
+  <h1 id="wstage">Your forest</h1>
+  <div class="zone"><div class="n" id="wyoung">0</div><div class="sub">trees in the young woods (savings you can reach)</div></div>
+  <div class="zone"><div class="n" id="wold">0</div><div class="sub" id="woldsub">trees in the old growth (retirement)</div></div>
+  <div class="note" id="wasof"></div>
+  <div class="note" id="wwhy"></div>
+  <div class="row gap">
+    <button class="btn" id="wedit">Update numbers</button>
+    <a class="btn quiet" href="about.html">About</a>
+  </div>
+</main>
+
+<main id="setup" class="over" data-step="welcome" hidden>
+  <div class="kicker" id="setupkick">Evergreen</div>
+  <ol class="dots" aria-hidden="true"><li data-dot="welcome"></li><li data-dot="young"></li><li data-dot="old"></li></ol>
+
+  <section class="step" id="welcome">
+    <h1>Grow your savings as a forest</h1>
+    <p class="sub">A tree for every $1,000. Savings you can reach grow the <b>young woods</b> in the meadow; retirement savings grow the <b>old-growth forest</b> on the hills beyond. Behind this card is an example forest.</p>
+    <p class="privacy"><b>Real numbers or made-up ones: either works.</b> What you type is saved only in this browser's local storage, on this device. It's never sent or shared: there's no account, no server behind the page, and no tracking or analytics. Anyone using this browser can see it, and Forget clears it.</p>
+    <button class="primary" id="begin">Plant my forest</button>
+    <div class="row gap"><button class="btn" id="example">Just look around first</button></div>
+  </section>
+
+  <form id="plant" novalidate>
+    <h1 id="setuptitle">Update your numbers</h1>
+    <div class="field" id="fyoung">
+      <label for="young">Savings you can reach
+        <span class="hint">Cash, checking, savings, and investments that aren't for retirement. A round number is fine.</span></label>
+      <input id="young" name="young" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="20" placeholder="$12,000">
+    </div>
+    <div class="field" id="fold">
+      <label for="old">Retirement savings
+        <span class="hint">401(k), 403(b), IRA, Roth IRA, and the like. Zero is fine.</span></label>
+      <input id="old" name="old" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="20" placeholder="$45,000">
+    </div>
+    <button type="button" class="btn quiet" id="madeup">Make one up for me</button>
+    <button type="submit" class="primary" id="go">Next</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn" id="stepback">Back</button>
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button type="button" class="btn danger" id="forget">Forget my numbers</button>
+    </div>
+    <p class="note" id="keptnote">Saved only in this browser, never sent. Come back now and then to update it: the forest grows on from where it stood. Spending leaves stumps for a while, and a market dip only rests the old trees until it recovers.</p>
+  </form>
+  <p class="note"><a href="about.html">About Evergreen</a></p>
+</main>
+</body>
+</html>

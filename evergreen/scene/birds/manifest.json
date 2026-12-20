@@ -1,0 +1,841 @@
+{
+ "rate": 22050,
+ "species": {
+  "blue_jay": {
+   "file": "blue_jay.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 2.615,
+     "call": false,
+     "src": 20
+    },
+    {
+     "s": 3.095,
+     "d": 1.906,
+     "call": false,
+     "src": 20
+    },
+    {
+     "s": 5.181,
+     "d": 0.789,
+     "call": true,
+     "src": 20
+    },
+    {
+     "s": 6.15,
+     "d": 4.391,
+     "call": false,
+     "src": 20
+    },
+    {
+     "s": 10.72,
+     "d": 0.509,
+     "call": true,
+     "src": 21
+    },
+    {
+     "s": 11.41,
+     "d": 0.499,
+     "call": true,
+     "src": 21
+    },
+    {
+     "s": 12.089,
+     "d": 0.499,
+     "call": true,
+     "src": 21
+    },
+    {
+     "s": 12.769,
+     "d": 0.509,
+     "call": true,
+     "src": 21
+    },
+    {
+     "s": 13.458,
+     "d": 0.509,
+     "call": true,
+     "src": 21
+    },
+    {
+     "s": 14.147,
+     "d": 1.268,
+     "call": false,
+     "src": 22
+    },
+    {
+     "s": 15.595,
+     "d": 1.238,
+     "call": false,
+     "src": 22
+    },
+    {
+     "s": 17.013,
+     "d": 0.599,
+     "call": true,
+     "src": 22
+    },
+    {
+     "s": 17.792,
+     "d": 0.629,
+     "call": true,
+     "src": 22
+    }
+   ]
+  },
+  "cardinal": {
+   "file": "cardinal.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 0.719,
+     "call": true,
+     "src": 8
+    },
+    {
+     "s": 1.199,
+     "d": 3.433,
+     "call": false,
+     "src": 9
+    },
+    {
+     "s": 4.812,
+     "d": 0.669,
+     "call": true,
+     "src": 9
+    },
+    {
+     "s": 5.661,
+     "d": 2.425,
+     "call": false,
+     "src": 9
+    },
+    {
+     "s": 8.266,
+     "d": 3.782,
+     "call": false,
+     "src": 9
+    },
+    {
+     "s": 12.228,
+     "d": 2.784,
+     "call": false,
+     "src": 9
+    }
+   ]
+  },
+  "carolina_wren": {
+   "file": "carolina_wren.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 1.717,
+     "call": false,
+     "src": 17
+    },
+    {
+     "s": 2.197,
+     "d": 1.787,
+     "call": false,
+     "src": 17
+    },
+    {
+     "s": 4.163,
+     "d": 1.757,
+     "call": false,
+     "src": 17
+    },
+    {
+     "s": 6.1,
+     "d": 1.747,
+     "call": false,
+     "src": 17
+    },
+    {
+     "s": 8.026,
+     "d": 1.747,
+     "call": false,
+     "src": 17
+    },
+    {
+     "s": 9.953,
+     "d": 1.457,
+     "call": false,
+     "src": 18
+    },
+    {
+     "s": 11.59,
+     "d": 1.447,
+     "call": false,
+     "src": 18
+    },
+    {
+     "s": 13.218,
+     "d": 1.427,
+     "call": false,
+     "src": 18
+    },
+    {
+     "s": 14.825,
+     "d": 1.477,
+     "call": false,
+     "src": 18
+    },
+    {
+     "s": 16.482,
+     "d": 1.766,
+     "call": false,
+     "src": 19
+    },
+    {
+     "s": 18.429,
+     "d": 1.916,
+     "call": false,
+     "src": 19
+    },
+    {
+     "s": 20.525,
+     "d": 2.355,
+     "call": false,
+     "src": 19
+    },
+    {
+     "s": 23.06,
+     "d": 1.896,
+     "call": false,
+     "src": 19
+    },
+    {
+     "s": 25.136,
+     "d": 1.896,
+     "call": false,
+     "src": 19
+    }
+   ]
+  },
+  "chickadee": {
+   "file": "chickadee.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 1.148,
+     "call": false,
+     "src": 4
+    },
+    {
+     "s": 1.628,
+     "d": 1.158,
+     "call": false,
+     "src": 4
+    },
+    {
+     "s": 2.966,
+     "d": 1.238,
+     "call": false,
+     "src": 4
+    },
+    {
+     "s": 4.384,
+     "d": 1.138,
+     "call": false,
+     "src": 4
+    },
+    {
+     "s": 5.702,
+     "d": 1.178,
+     "call": false,
+     "src": 4
+    },
+    {
+     "s": 7.06,
+     "d": 1.926,
+     "call": false,
+     "src": 5
+    },
+    {
+     "s": 9.166,
+     "d": 1.547,
+     "call": false,
+     "src": 5
+    },
+    {
+     "s": 10.893,
+     "d": 2.625,
+     "call": false,
+     "src": 5
+    },
+    {
+     "s": 13.698,
+     "d": 2.435,
+     "call": false,
+     "src": 5
+    },
+    {
+     "s": 16.313,
+     "d": 2.635,
+     "call": false,
+     "src": 5
+    },
+    {
+     "s": 19.127,
+     "d": 2.236,
+     "call": false,
+     "src": 6
+    },
+    {
+     "s": 21.543,
+     "d": 1.477,
+     "call": false,
+     "src": 6
+    },
+    {
+     "s": 23.2,
+     "d": 1.577,
+     "call": false,
+     "src": 6
+    },
+    {
+     "s": 24.957,
+     "d": 1.936,
+     "call": false,
+     "src": 6
+    },
+    {
+     "s": 27.073,
+     "d": 1.248,
+     "call": false,
+     "src": 7
+    },
+    {
+     "s": 28.501,
+     "d": 0.978,
+     "call": false,
+     "src": 7
+    },
+    {
+     "s": 29.659,
+     "d": 1.058,
+     "call": false,
+     "src": 7
+    }
+   ]
+  },
+  "goldfinch": {
+   "file": "goldfinch.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 1.308,
+     "call": false,
+     "src": 23
+    },
+    {
+     "s": 1.788,
+     "d": 1.338,
+     "call": false,
+     "src": 23
+    },
+    {
+     "s": 3.305,
+     "d": 1.597,
+     "call": false,
+     "src": 23
+    },
+    {
+     "s": 5.082,
+     "d": 1.697,
+     "call": false,
+     "src": 23
+    },
+    {
+     "s": 6.959,
+     "d": 1.627,
+     "call": false,
+     "src": 24
+    },
+    {
+     "s": 8.766,
+     "d": 2.206,
+     "call": false,
+     "src": 24
+    },
+    {
+     "s": 11.151,
+     "d": 0.988,
+     "call": false,
+     "src": 24
+    },
+    {
+     "s": 12.32,
+     "d": 1.128,
+     "call": false,
+     "src": 24
+    },
+    {
+     "s": 13.628,
+     "d": 1.886,
+     "call": false,
+     "src": 24
+    }
+   ]
+  },
+  "robin": {
+   "file": "robin.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 1.657,
+     "call": false,
+     "src": 0
+    },
+    {
+     "s": 2.137,
+     "d": 0.529,
+     "call": true,
+     "src": 0
+    },
+    {
+     "s": 2.846,
+     "d": 0.938,
+     "call": true,
+     "src": 0
+    },
+    {
+     "s": 3.965,
+     "d": 0.619,
+     "call": true,
+     "src": 0
+    },
+    {
+     "s": 4.764,
+     "d": 0.938,
+     "call": true,
+     "src": 0
+    },
+    {
+     "s": 5.882,
+     "d": 1.158,
+     "call": false,
+     "src": 1
+    },
+    {
+     "s": 7.22,
+     "d": 1.248,
+     "call": false,
+     "src": 1
+    },
+    {
+     "s": 8.648,
+     "d": 0.779,
+     "call": true,
+     "src": 1
+    },
+    {
+     "s": 9.607,
+     "d": 0.599,
+     "call": true,
+     "src": 1
+    },
+    {
+     "s": 10.386,
+     "d": 1.278,
+     "call": false,
+     "src": 1
+    },
+    {
+     "s": 11.844,
+     "d": 1.318,
+     "call": false,
+     "src": 2
+    },
+    {
+     "s": 13.341,
+     "d": 1.348,
+     "call": false,
+     "src": 2
+    },
+    {
+     "s": 14.869,
+     "d": 0.509,
+     "call": true,
+     "src": 2
+    },
+    {
+     "s": 15.558,
+     "d": 1.447,
+     "call": false,
+     "src": 2
+    },
+    {
+     "s": 17.186,
+     "d": 1.437,
+     "call": false,
+     "src": 2
+    },
+    {
+     "s": 18.803,
+     "d": 2.245,
+     "call": false,
+     "src": 3
+    },
+    {
+     "s": 21.228,
+     "d": 2.236,
+     "call": false,
+     "src": 3
+    },
+    {
+     "s": 23.644,
+     "d": 1.377,
+     "call": false,
+     "src": 3
+    },
+    {
+     "s": 25.201,
+     "d": 1.627,
+     "call": false,
+     "src": 3
+    },
+    {
+     "s": 27.008,
+     "d": 1.437,
+     "call": false,
+     "src": 3
+    }
+   ]
+  },
+  "song_sparrow": {
+   "file": "song_sparrow.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 2.475,
+     "call": false,
+     "src": 11
+    },
+    {
+     "s": 2.955,
+     "d": 2.485,
+     "call": false,
+     "src": 11
+    },
+    {
+     "s": 5.62,
+     "d": 3.493,
+     "call": false,
+     "src": 12
+    },
+    {
+     "s": 9.293,
+     "d": 3.333,
+     "call": false,
+     "src": 12
+    },
+    {
+     "s": 12.806,
+     "d": 2.844,
+     "call": false,
+     "src": 12
+    }
+   ]
+  },
+  "wood_thrush": {
+   "file": "wood_thrush.m4a",
+   "clips": [
+    {
+     "s": 0.3,
+     "d": 1.617,
+     "call": false,
+     "src": 14
+    },
+    {
+     "s": 2.097,
+     "d": 1.547,
+     "call": false,
+     "src": 14
+    },
+    {
+     "s": 3.824,
+     "d": 1.846,
+     "call": false,
+     "src": 14
+    },
+    {
+     "s": 5.85,
+     "d": 1.487,
+     "call": false,
+     "src": 14
+    },
+    {
+     "s": 7.518,
+     "d": 1.667,
+     "call": false,
+     "src": 14
+    },
+    {
+     "s": 9.364,
+     "d": 2.295,
+     "call": false,
+     "src": 15
+    },
+    {
+     "s": 11.84,
+     "d": 1.497,
+     "call": false,
+     "src": 15
+    },
+    {
+     "s": 13.517,
+     "d": 1.298,
+     "call": false,
+     "src": 15
+    },
+    {
+     "s": 14.995,
+     "d": 1.447,
+     "call": false,
+     "src": 15
+    },
+    {
+     "s": 16.622,
+     "d": 1.627,
+     "call": false,
+     "src": 15
+    },
+    {
+     "s": 18.429,
+     "d": 1.926,
+     "call": false,
+     "src": 16
+    },
+    {
+     "s": 20.535,
+     "d": 2.186,
+     "call": false,
+     "src": 16
+    },
+    {
+     "s": 22.901,
+     "d": 1.906,
+     "call": false,
+     "src": 16
+    },
+    {
+     "s": 24.987,
+     "d": 2.206,
+     "call": false,
+     "src": 16
+    },
+    {
+     "s": 27.373,
+     "d": 1.906,
+     "call": false,
+     "src": 16
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "file": "robin-0.mp3",
+   "species": "robin",
+   "title": "Turdus migratorius - American Robin XC75498.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Turdus_migratorius_-_American_Robin_XC75498.mp3"
+  },
+  {
+   "file": "robin-1.mp3",
+   "species": "robin",
+   "title": "Turdus migratorius - American Robin XC75499.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Turdus_migratorius_-_American_Robin_XC75499.mp3"
+  },
+  {
+   "file": "robin-2.mp3",
+   "species": "robin",
+   "title": "Turdus migratorius - American Robin XC254483.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Turdus_migratorius_-_American_Robin_XC254483.mp3"
+  },
+  {
+   "file": "robin-3.mp3",
+   "species": "robin",
+   "title": "Yellowstone sound library - American Robin - 001.mp3",
+   "artist": "NPS & MSU Acoustic Atlas/Jennifer Jerrett",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_American_Robin_-_001.mp3"
+  },
+  {
+   "file": "chickadee-0.mp3",
+   "species": "chickadee",
+   "title": "Poecile atricapillus - Black-capped Chickadee XC70185.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Poecile_atricapillus_-_Black-capped_Chickadee_XC70185.mp3"
+  },
+  {
+   "file": "chickadee-1.mp3",
+   "species": "chickadee",
+   "title": "Poecile atricapillus - Black-capped Chickadee XC86760.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Poecile_atricapillus_-_Black-capped_Chickadee_XC86760.mp3"
+  },
+  {
+   "file": "chickadee-2.mp3",
+   "species": "chickadee",
+   "title": "Poecile atricapillus - Black-capped Chickadee XC77884.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Poecile_atricapillus_-_Black-capped_Chickadee_XC77884.mp3"
+  },
+  {
+   "file": "chickadee-3.wav",
+   "species": "chickadee",
+   "title": "Black-capped Chickadee 201947598.wav",
+   "artist": "*ngoomie",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Black-capped_Chickadee_201947598.wav"
+  },
+  {
+   "file": "cardinal-0.mp3",
+   "species": "cardinal",
+   "title": "Cardinalis cardinalis - Northern Cardinal XC112830.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardinalis_cardinalis_-_Northern_Cardinal_XC112830.mp3"
+  },
+  {
+   "file": "cardinal-1.mp3",
+   "species": "cardinal",
+   "title": "Cardinalis cardinalis - Northern Cardinal XC75501.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardinalis_cardinalis_-_Northern_Cardinal_XC75501.mp3"
+  },
+  {
+   "file": "cardinal-2.mp3",
+   "species": "cardinal",
+   "title": "Cardinalis cardinalis - Northern Cardinal XC77572.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardinalis_cardinalis_-_Northern_Cardinal_XC77572.mp3"
+  },
+  {
+   "file": "song_sparrow-0.mp3",
+   "species": "song_sparrow",
+   "title": "Melospiza melodia - Song Sparrow XC75500.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Melospiza_melodia_-_Song_Sparrow_XC75500.mp3"
+  },
+  {
+   "file": "song_sparrow-1.mp3",
+   "species": "song_sparrow",
+   "title": "Melospiza melodia - Song Sparrow XC78059.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Melospiza_melodia_-_Song_Sparrow_XC78059.mp3"
+  },
+  {
+   "file": "song_sparrow-2.mp3",
+   "species": "song_sparrow",
+   "title": "Melospiza melodia - Song Sparrow XC80524.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Melospiza_melodia_-_Song_Sparrow_XC80524.mp3"
+  },
+  {
+   "file": "wood_thrush-0.mp3",
+   "species": "wood_thrush",
+   "title": "Hylocichla mustelina - Wood Thrush XC105133.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hylocichla_mustelina_-_Wood_Thrush_XC105133.mp3"
+  },
+  {
+   "file": "wood_thrush-1.mp3",
+   "species": "wood_thrush",
+   "title": "Hylocichla mustelina - Wood Thrush XC105131.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hylocichla_mustelina_-_Wood_Thrush_XC105131.mp3"
+  },
+  {
+   "file": "wood_thrush-2.mp3",
+   "species": "wood_thrush",
+   "title": "Hylocichla mustelina - Wood Thrush XC311811.mp3",
+   "artist": "Tom Austin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hylocichla_mustelina_-_Wood_Thrush_XC311811.mp3"
+  },
+  {
+   "file": "carolina_wren-0.mp3",
+   "species": "carolina_wren",
+   "title": "Thryothorus ludovicianus - Carolina Wren XC384609.mp3",
+   "artist": "Matthias Sirch",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Thryothorus_ludovicianus_-_Carolina_Wren_XC384609.mp3"
+  },
+  {
+   "file": "carolina_wren-1.ogg",
+   "species": "carolina_wren",
+   "title": "Thryothorus ludovicianus song.ogg",
+   "artist": "MeegsC",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Thryothorus_ludovicianus_song.ogg"
+  },
+  {
+   "file": "carolina_wren-2.ogg",
+   "species": "carolina_wren",
+   "title": "Carolina Wren, Forsyth, Georgia.ogg",
+   "artist": "Bollweevil3",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carolina_Wren,_Forsyth,_Georgia.ogg"
+  },
+  {
+   "file": "blue_jay-0.mp3",
+   "species": "blue_jay",
+   "title": "Cyanocitta cristata - Blue Jay XC86755.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cyanocitta_cristata_-_Blue_Jay_XC86755.mp3"
+  },
+  {
+   "file": "blue_jay-1.mp3",
+   "species": "blue_jay",
+   "title": "Cyanocitta cristata - Blue Jay XC81291.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cyanocitta_cristata_-_Blue_Jay_XC81291.mp3"
+  },
+  {
+   "file": "blue_jay-2.mp3",
+   "species": "blue_jay",
+   "title": "Cyanocitta cristata - Blue Jay XC108404.mp3",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cyanocitta_cristata_-_Blue_Jay_XC108404.mp3"
+  },
+  {
+   "file": "goldfinch-0.mp3",
+   "species": "goldfinch",
+   "title": "Spinus tristis - American Goldfinch XC483030.mp3",
+   "artist": "Kevin Hood",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spinus_tristis_-_American_Goldfinch_XC483030.mp3"
+  },
+  {
+   "file": "goldfinch-1.ogg",
+   "species": "goldfinch",
+   "title": "Carduelis tristis - American Goldfinch - XC118266.ogg",
+   "artist": "Jonathon Jongsma",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carduelis_tristis_-_American_Goldfinch_-_XC118266.ogg"
+  }
+ ]
+}
