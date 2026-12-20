@@ -142,10 +142,12 @@ export async function mountGpu(canvas, opts = {}) {
     if (!reduced.matches || dirty || held.size || busy()) schedule();
   };
   const held = new Set();
+  const STICK_SPEED = 4;
   let wasWalking = false, lastStep = 0;
   const pace4 = [0, 0, 0, 0];
   const queued = [0, 0, 0, 0, 0];
-  const busy = () => held.size > 0 || pace4.some((v) => Math.abs(v) > 0.02) ||
+  const stick = { f: 0, r: 0, id: null };
+  const busy = () => held.size > 0 || stick.id !== null || pace4.some((v) => Math.abs(v) > 0.02) ||
     queued.some((q) => Math.abs(q) > 1e-4);
   const queue = (fwd, right, up, turn, tilt) => {
     queued[0] += fwd; queued[1] += right; queued[2] += up; queued[3] += turn; queued[4] += tilt;
@@ -158,13 +160,13 @@ export async function mountGpu(canvas, opts = {}) {
     const k = (c) => (held.has(c) ? 1 : 0);
     const speed = held.has('Shift') ? 9 : 3.2;
     const want = [
-      (k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown')) * speed,
-      (k('KeyD') - k('KeyA')) * speed,
+      (k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown')) * speed + stick.f * STICK_SPEED,
+      (k('KeyD') - k('KeyA')) * speed + stick.r * STICK_SPEED,
       (k('KeyR') + k('KeyE') - k('KeyF') - k('KeyQ')) * speed,
       (k('ArrowRight') - k('ArrowLeft')) * 1.4,
     ];
     const instant = reduced.matches;
-    const gather = instant ? 1 : 1 - Math.exp(-dt * (held.size ? 9 : 6));
+    const gather = instant ? 1 : 1 - Math.exp(-dt * (held.size || stick.id !== null ? 9 : 6));
     const step = [0, 0, 0, 0, 0];
     for (let i = 0; i < 4; i++) {
       pace4[i] += (want[i] - pace4[i]) * gather;
@@ -209,6 +211,7 @@ export async function mountGpu(canvas, opts = {}) {
   window.addEventListener('blur', letGo);
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') showStick();
     if (e.button !== 0) return;
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: 0, at: performance.now() };
     canvas.setPointerCapture(e.pointerId);
@@ -239,6 +242,83 @@ export async function mountGpu(canvas, opts = {}) {
   function schedule() {
     if (!raf && running && !document.hidden) raf = requestAnimationFrame(frame);
   }
+  const stickEl = opts.stick ?? null;
+  let knob = null;
+  function buildStick(host) {
+    const ring = document.createElement('div');
+    knob = document.createElement('div');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    const chevrons = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    chevrons.setAttribute('d', 'M43 13 50 6 57 13 M43 87 50 94 57 87 M13 43 6 50 13 57 M87 43 94 50 87 57');
+    chevrons.setAttribute('fill', 'none');
+    chevrons.setAttribute('stroke', 'rgba(255,255,255,.6)');
+    chevrons.setAttribute('stroke-width', '3');
+    chevrons.setAttribute('stroke-linecap', 'round');
+    chevrons.setAttribute('stroke-linejoin', 'round');
+    svg.append(chevrons);
+    Object.assign(host.style, {
+      touchAction: 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none',
+      opacity: '0.7', transition: reduced.matches ? '' : 'opacity .2s ease',
+    });
+    Object.assign(ring.style, {
+      position: 'absolute', inset: '0', borderRadius: '50%', boxSizing: 'border-box',
+      background: 'radial-gradient(circle, rgba(12,20,16,.18), rgba(12,20,16,.38))',
+      border: '1.5px solid rgba(255,255,255,.38)', boxShadow: '0 2px 14px rgba(0,0,0,.25)',
+      backdropFilter: 'blur(4px)', webkitBackdropFilter: 'blur(4px)',
+    });
+    Object.assign(svg.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
+    Object.assign(knob.style, {
+      position: 'absolute', left: '29%', top: '29%', width: '42%', height: '42%', borderRadius: '50%',
+      background: 'radial-gradient(circle at 40% 35%, rgba(255,255,255,.75), rgba(225,235,228,.5))',
+      boxShadow: '0 2px 8px rgba(0,0,0,.35)', pointerEvents: 'none',
+      transition: reduced.matches ? '' : 'transform .18s ease-out',
+    });
+    host.setAttribute('aria-hidden', 'true');
+    host.replaceChildren(ring, svg, knob);
+    let center = [0, 0], reach = 1;
+    const aim = (e) => {
+      const x = e.clientX - center[0], y = e.clientY - center[1];
+      const len = Math.hypot(x, y);
+      const k = len > reach ? reach / len : 1;
+      knob.style.transform = `translate(${x * k}px, ${y * k}px)`;
+      const m = Math.min(1, len / reach), dead = 0.14;
+      const s = m <= dead ? 0 : ((m - dead) / (1 - dead)) ** 1.5;
+      stick.f = len ? (-y / len) * s : 0;
+      stick.r = len ? (x / len) * s : 0;
+      schedule();
+    };
+    host.addEventListener('pointerdown', (e) => {
+      if (stick.id !== null) return;
+      e.preventDefault();
+      const r = host.getBoundingClientRect();
+      center = [r.left + r.width / 2, r.top + r.height / 2];
+      reach = r.width * 0.34;
+      stick.id = e.pointerId;
+      try { host.setPointerCapture(e.pointerId); } catch (err) { }
+      knob.style.transition = '';
+      host.style.opacity = '1';
+      aim(e);
+    });
+    host.addEventListener('pointermove', (e) => { if (e.pointerId === stick.id) aim(e); });
+    const release = (e) => {
+      if (e.pointerId !== stick.id) return;
+      stick.id = null; stick.f = 0; stick.r = 0;
+      knob.style.transition = reduced.matches ? '' : 'transform .18s ease-out';
+      knob.style.transform = '';
+      host.style.opacity = '0.7';
+      schedule();
+    };
+    host.addEventListener('pointerup', release);
+    host.addEventListener('pointercancel', release);
+    host.addEventListener('lostpointercapture', release);
+  }
+  function showStick() {
+    if (!stickEl || !running) return;
+    if (!knob) buildStick(stickEl);
+    stickEl.hidden = false;
+  }
+  if (stickEl && matchMedia('(hover: none) and (pointer: coarse)').matches) showStick();
   const ro = new ResizeObserver(() => {
     const [w, h] = size();
     canvas.width = w;
@@ -277,6 +357,7 @@ export async function mountGpu(canvas, opts = {}) {
       window.removeEventListener('keyup', offKey);
       window.removeEventListener('blur', letGo);
       cast.worker?.terminate();
+      if (stickEl) { stickEl.hidden = true; stickEl.replaceChildren(); }
     },
   };
 }
