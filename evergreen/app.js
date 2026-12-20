@@ -135,6 +135,7 @@ async function mount() {
       maxPixels: phone ? 900_000 : 2_100_000, minPixels: phone ? 250_000 : 350_000,
       onWalk: (on) => { $('back').hidden = !on; },
       onPick: (u, v) => pick(u, v),
+      stick: $('stick'),
     });
     state.forest = f;
     state.kind = 'gpu';
@@ -327,6 +328,9 @@ $('views').addEventListener('click', (e) => {
   f.changed();
 });
 $('back').addEventListener('click', () => { state.forest?.home(); $('back').hidden = true; });
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--top-h', `${$('top').offsetHeight}px`);
+}).observe($('top'));
 $('sound').addEventListener('click', async () => {
   const b = $('sound');
   try {
