@@ -263,6 +263,7 @@ function setStep(step) {
 }
 function closeSetup() {
   $('setup').hidden = true;
+  scrollTo(0, 0);
   present();
 }
 function madeUp(which) {

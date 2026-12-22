@@ -4,7 +4,7 @@ body { margin: 0; overflow: hidden; overscroll-behavior: none; color: #f3efe2;
   background: radial-gradient(120% 80% at 50% 0%, #2c4a36 0%, #142219 55%, #0b130e 100%);
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 a { color: #bfe3b0; }
-canvas.forest { position: fixed; inset: 0; width: 100%; height: 100%; display: none;
+canvas.forest { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; display: none;
   touch-action: none; opacity: 0; transition: opacity 1.2s ease; }
 canvas.forest.on { display: block; }
 canvas.forest.shown { opacity: 1; }
