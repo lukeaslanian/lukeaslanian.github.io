@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#142219">
 <meta name="referrer" content="no-referrer">
 <title>About Evergreen</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="app.css?v=mlbohifmifbi">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=ofolblpmpeie">
 </head>
 <body class="page">
 <main class="about">
@@ -28,7 +30,7 @@
     <li>What you type is saved in this browser's own storage (localStorage) for this site, on this
     device, and nowhere else. Real numbers or made-up ones both work.</li>
     <li>Nothing you type is ever sent anywhere. The site is plain files: the page fetches only its
-    own files (the forest renderer and birdsong) from the site that served it.</li>
+    own files (the forest renderer, its fonts and birdsong) from the site that served it.</li>
     <li>There's no account, no server behind the page, and no cookies, tracking or analytics.</li>
     <li>The forest rules run in your browser. The seasons follow your time zone's hemisphere, read
     in the browser and never sent.</li>
