@@ -1,0 +1,11 @@
+/* The site's other pages (404, tags and the rest), loaded after site.css, the homepage's own. */
+
+/* Headings here say more than the name, so they need all of Fraunces: the homepage's file has only
+   the name's letters. (Of two files for one font, browsers try the later first.) */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/fraunces.woff2) format("woff2"); }
+
+/* The page's color for its text, in every theme, instead of the old theme's greys. */
+main p, main .prose, main header div { color: var(--text) !important; }
+
+main > h1 { margin-top: 1.25rem; }
