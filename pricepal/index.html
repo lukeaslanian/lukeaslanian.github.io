@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Compare Trader Joe's and Whole Foods grocery prices." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ddd5f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d241d" media="(prefers-color-scheme: dark)" />
+    <title>PricePal: Trader Joe's and Whole Foods prices compared</title>
+    <link rel="icon" href="./icon-85af6754f33efc58.svg" integrity="sha384-qH81WchlKJjliaqSuWRIvWjUzR9MFB7TctwH9jTpPI1jsl8I1aCJyNI08F+mN+Sl"/>
+    <link rel="stylesheet" href="./style-381fa596e776b75d.css" integrity="sha384-ap4w4ueDZFF9bRH/+iE+0tAkWml4gvU3VAZe4dMBW/x3YYbVuVoiyLhe0zFZcJnx"/>
+    
+    
+    <link rel="apple-touch-icon" href="touch-icon.png" />
+    <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    
+<script type="module">
+import init, * as bindings from './pricepal-web-aff65a540ce69b00.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: './pricepal-web-e086357cdb01c8f7_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    
+  <link rel="modulepreload" href="./pricepal-web-aff65a540ce69b00.js" crossorigin="anonymous" integrity="sha384-75yMjUZPJu55sL/FFZbPxjF4T1nbJ+JtXtKi3GofyC9zQiRUQEs9oqnl45netuKO"><link rel="preload" href="./pricepal-web-e086357cdb01c8f7_bg.wasm" crossorigin="anonymous" integrity="sha384-xmtxx2NvtBDI6g++ChW8xjHilHSOjbH3WYoSWab9ROvSDBVB1Z3wg7WII/U2z3+a" as="fetch" type="application/wasm"></head>
+  <body>
+    <noscript>PricePal needs JavaScript and WebAssembly to run.</noscript>
+  </body>
+</html>
