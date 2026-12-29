@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Compare Trader Joe's and Whole Foods grocery prices." />
+    <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans, H Mart and more." />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ddd5f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1d241d" media="(prefers-color-scheme: dark)" />
-    <title>PricePal: Trader Joe's and Whole Foods prices compared</title>
+    <title>PricePal: find the cheapest store for your shopping list</title>
     <link rel="icon" href="./icon-85af6754f33efc58.svg" integrity="sha384-qH81WchlKJjliaqSuWRIvWjUzR9MFB7TctwH9jTpPI1jsl8I1aCJyNI08F+mN+Sl"/>
-    <link rel="stylesheet" href="./style-381fa596e776b75d.css" integrity="sha384-ap4w4ueDZFF9bRH/+iE+0tAkWml4gvU3VAZe4dMBW/x3YYbVuVoiyLhe0zFZcJnx"/>
+    <link rel="stylesheet" href="./style-1cb65c376b8dd4fc.css" integrity="sha384-VHk78/1CqUfv3EOxLT7IqR2Z58YQ3mhA+nnLcfMFeb3i0GCHC81MLwggu2np44B9"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
     <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     
 <script type="module">
-import init, * as bindings from './pricepal-web-aff65a540ce69b00.js';
+import init, * as bindings from './pricepal-web-7fea202e95ea4630.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-e086357cdb01c8f7_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-20ebd4242d0bb346_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -34,8 +34,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-    
-  <link rel="modulepreload" href="./pricepal-web-aff65a540ce69b00.js" crossorigin="anonymous" integrity="sha384-75yMjUZPJu55sL/FFZbPxjF4T1nbJ+JtXtKi3GofyC9zQiRUQEs9oqnl45netuKO"><link rel="preload" href="./pricepal-web-e086357cdb01c8f7_bg.wasm" crossorigin="anonymous" integrity="sha384-xmtxx2NvtBDI6g++ChW8xjHilHSOjbH3WYoSWab9ROvSDBVB1Z3wg7WII/U2z3+a" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-7fea202e95ea4630.js" crossorigin="anonymous" integrity="sha384-qxll/+0n0+VxIiK/TV/alvJOtoNT4BN177Vy8zExdFqr2nCxsFe5xTnua0LdAnn6"><link rel="preload" href="./pricepal-web-20ebd4242d0bb346_bg.wasm" crossorigin="anonymous" integrity="sha384-W5l2z6tt1cXu0ryjuzCtqBZn30OC7IQ4ULDwwE0S89rPiRUHUF9ZerWqSe0vKbXd" as="fetch" type="application/wasm"></head>
   <body>
     <noscript>PricePal needs JavaScript and WebAssembly to run.</noscript>
   </body>

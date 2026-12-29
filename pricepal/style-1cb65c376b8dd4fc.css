@@ -1,0 +1,1040 @@
+/* The licenses for these fonts are beside them in the fonts folder. */
+@font-face {
+  font-display: swap;
+  font-family: "Fraunces";
+  font-weight: 100 900;
+  src: url("fonts/fraunces.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Libre Franklin";
+  font-weight: 100 900;
+  src: url("fonts/libre-franklin.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Courier Prime";
+  font-weight: 700;
+  src: url("fonts/courier-prime-bold.woff2") format("woff2");
+}
+
+:root {
+  --ground: #ddd5f3;
+  --field: #fbf9ff;
+  --ink: #231f33;
+  --quiet: #575069;
+  --accent: #3a2b80;
+  --on-accent: #fff;
+  --tj: #f8cfca;
+  --tj-ink: #86191f;
+  --tj-line: #e8b1ab;
+  --wf: #d0e3bf;
+  --wf-ink: #2c4a14;
+  --wf-line: #b1cb9b;
+  --ld: #c7dcf7;
+  --ld-ink: #123f7d;
+  --ld-line: #a3c1e6;
+  --wg: #f3e3ad;
+  --wg-ink: #574100;
+  --wg-line: #dcc884;
+  --ht: #bfe5de;
+  --ht-ink: #0d4a44;
+  --ht-line: #98cdc4;
+  --hm: #fad6b8;
+  --hm-ink: #7a3303;
+  --hm-line: #e8b78f;
+  /* The receipt is paper, so it keeps its colors in the dark. */
+  --paper: #fffdf6;
+  --print: #2b2833;
+  --faded: #655f6e;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1d241d;
+    --field: #2a332a;
+    --ink: #e6ebde;
+    --quiet: #b3bcab;
+    --accent: #d6caf8;
+    --on-accent: #231f33;
+    --tj: #4b2b2d;
+    --tj-ink: #ffb9b3;
+    --tj-line: #683f41;
+    --wf: #2c4229;
+    --wf-ink: #c9dea6;
+    --wf-line: #43593f;
+    --ld: #263b54;
+    --ld-ink: #b5d3fa;
+    --ld-line: #3d5674;
+    --wg: #453a1a;
+    --wg-ink: #f0dc98;
+    --wg-line: #63552c;
+    --ht: #1f423f;
+    --ht-ink: #aee3da;
+    --ht-line: #365e5a;
+    --hm: #4e3220;
+    --hm-ink: #ffcda4;
+    --hm-line: #6e4a33;
+    --paper: #ece6d8;
+  }
+}
+
+/* Each store's colors, and the highlighter that marks its prices on the receipt */
+.tj {
+  --back: var(--tj);
+  --name: var(--tj-ink);
+  --line: var(--tj-line);
+  --front: #e57f7a;
+  --side: #c95f5d;
+  --marker: #f9b9b3;
+}
+
+.wf {
+  --back: var(--wf);
+  --name: var(--wf-ink);
+  --line: var(--wf-line);
+  --front: #7fae63;
+  --side: #64924a;
+  --marker: #bfe0a2;
+}
+
+.ld {
+  --back: var(--ld);
+  --name: var(--ld-ink);
+  --line: var(--ld-line);
+  --front: #6f9fd8;
+  --side: #5582bb;
+  --marker: #b3d2f8;
+}
+
+.wg {
+  --back: var(--wg);
+  --name: var(--wg-ink);
+  --line: var(--wg-line);
+  --front: #d9b64c;
+  --side: #bb9833;
+  --marker: #f6df8e;
+}
+
+.ht {
+  --back: var(--ht);
+  --name: var(--ht-ink);
+  --line: var(--ht-line);
+  --front: #55b0a4;
+  --side: #3b9388;
+  --marker: #a5e0d6;
+}
+
+.hm {
+  --back: var(--hm);
+  --name: var(--hm-ink);
+  --line: var(--hm-line);
+  --front: #e8965a;
+  --side: #cb7a40;
+  --marker: #fcc797;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.45 "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+abbr {
+  text-decoration: none;
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+.status {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.page {
+  display: grid;
+  gap: 0 var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 0.75rem var(--gutter);
+}
+
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+h1,
+main h2,
+dialog h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+h1 {
+  color: var(--accent);
+  font-size: 2.25rem;
+}
+
+.check {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.check input,
+.choices input {
+  accent-color: var(--accent);
+  flex: none;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.search {
+  margin-top: 0.75rem;
+}
+
+.search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+#search {
+  appearance: none;
+  background: var(--field);
+  border: 2px solid var(--accent);
+  border-radius: 1rem;
+  font-size: 1.25rem;
+  padding: 0.875rem 1.125rem;
+  width: 100%;
+}
+
+#search::placeholder,
+.notice {
+  color: var(--quiet);
+}
+
+.notice {
+  min-height: 2.25rem;
+  padding: 0.375rem 0;
+}
+
+main {
+  display: grid;
+  gap: 1rem var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+button {
+  background: none;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+button.main,
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button.quiet {
+  border-color: transparent;
+}
+
+input[type="text"],
+textarea,
+select {
+  background: var(--field);
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.row input {
+  flex: 1 8rem;
+}
+
+/* Search results: a column for each store, and a row for each thing */
+.results {
+  --columns: repeat(var(--stores), minmax(0, 1fr)) 4.5rem;
+  overflow: clip;
+  border-radius: 1.25rem;
+}
+
+.heads {
+  background: var(--ground);
+  display: grid;
+  grid-template-columns: var(--columns);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.heads b {
+  background: var(--back);
+  color: var(--name);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 0.875rem 0.75rem 0.625rem;
+}
+
+.heads b:nth-last-child(2) {
+  border-top-right-radius: 1.25rem;
+}
+
+.rows li:last-child .cell:nth-last-child(2) {
+  border-bottom-right-radius: 1.25rem;
+}
+
+.rows button {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: var(--columns);
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.cell {
+  align-content: start;
+  background: var(--back);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.cell .at {
+  display: none;
+}
+
+.cell strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.price small {
+  white-space: nowrap;
+}
+
+.cell .name {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.cell .name small,
+em {
+  display: block;
+}
+
+.cell.best strong {
+  background: var(--name);
+  border-radius: 0.375rem;
+  color: var(--back);
+  padding: 0 0.375rem;
+}
+
+em {
+  color: var(--name);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.add {
+  align-self: center;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .rows button:hover .add {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .rows button:hover .cell {
+    background: color-mix(in srgb, var(--back), var(--line) 45%);
+  }
+}
+
+.rows button:focus-visible {
+  outline-offset: -3px;
+}
+
+.empty {
+  color: var(--quiet);
+}
+
+/* The shopping list and the stores */
+.list,
+.stores {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list h2,
+.stores h2 {
+  font-size: 1.625rem;
+}
+
+.list textarea {
+  line-height: 1.6;
+  resize: vertical;
+  width: 100%;
+}
+
+.list label {
+  color: var(--quiet);
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.25rem;
+}
+
+.saved li {
+  display: flex;
+}
+
+.stores {
+  margin-top: 1rem;
+}
+
+.stores > div {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+
+.store {
+  background: var(--back);
+  border-radius: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.5rem 1rem 0;
+}
+
+.store b {
+  color: var(--name);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.store .check input {
+  accent-color: var(--name);
+}
+
+.bag {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.bag svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 7rem;
+  width: 80%;
+}
+
+.front {
+  fill: var(--front);
+}
+
+.side {
+  fill: var(--side);
+}
+
+.floor {
+  display: none;
+}
+
+.store.off {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.store.off .bag {
+  opacity: 0.35;
+}
+
+/* Swapping products */
+dialog {
+  background: var(--ground);
+  border: 0;
+  border-radius: 1.25rem;
+  color: inherit;
+  margin: auto;
+  max-height: 92dvh;
+  max-width: 72rem;
+  padding: 1.25rem;
+  width: calc(100% - 1.5rem);
+}
+
+dialog::backdrop {
+  background: rgb(20 16 32 / 0.55);
+}
+
+.title {
+  align-items: center;
+  background: var(--ground);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: -1.25rem 0 0;
+  padding: 1.25rem 0 0.875rem;
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+}
+
+dialog h2 {
+  font-size: 1.625rem;
+}
+
+.choices {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  margin-top: 1rem;
+}
+
+fieldset {
+  background: var(--back);
+  border: 0;
+  border-radius: 1rem;
+  padding: 0 0 0.375rem;
+}
+
+legend {
+  color: var(--name);
+  float: left;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  padding: 0.75rem 0.875rem 0.5rem;
+  width: 100%;
+}
+
+.choices label {
+  border-top: 1px solid var(--line);
+  clear: both;
+  cursor: pointer;
+  display: grid;
+  gap: 0 0.625rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0.5rem 0.875rem;
+}
+
+.choices input {
+  accent-color: var(--name);
+  grid-row: span 2;
+}
+
+.choices .name {
+  font-size: 0.9375rem;
+  grid-column: 2;
+  line-height: 1.35;
+}
+
+.choices .name small {
+  display: block;
+}
+
+/* The receipt, coming out of a printer */
+.receipt {
+  color: var(--print);
+  font-family: "Courier Prime", "Courier New", monospace;
+  margin: 0 auto;
+  max-width: 26rem;
+  width: 100%;
+}
+
+.slot {
+  background: linear-gradient(#57516a, #3a354a);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  height: 1.75rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.slot::before {
+  background: #17141f;
+  border-radius: 0.25rem;
+  content: "";
+  display: block;
+  height: 0.5rem;
+}
+
+/* The shadow has its own element, because cutting the paper's edge would cut its shadow too. */
+.shadow {
+  filter: drop-shadow(0 0.375rem 0.5rem rgb(35 31 51 / 0.28));
+  margin: -0.875rem 1.25rem 0;
+  position: relative;
+}
+
+.paper {
+  --tooth: 0.75rem;
+  background:
+    linear-gradient(rgb(35 31 51 / 0.3), transparent 1.25rem),
+    linear-gradient(90deg, rgb(35 31 51 / 0.06), transparent 8% 92%, rgb(35 31 51 / 0.06)),
+    var(--paper);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom center /
+      calc(2 * var(--tooth)) var(--tooth) repeat-x;
+  padding: 1.75rem 1.125rem 2rem;
+}
+
+.receipt :focus-visible {
+  outline-color: #3a2b80;
+}
+
+.receipt h2 {
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.date {
+  color: var(--faded);
+  font-size: 0.875rem;
+  padding: 0.25rem 0 0.875rem;
+  text-align: center;
+}
+
+.blank {
+  border-top: 2px dashed var(--faded);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.receipt li + li {
+  border-top: 2px dashed var(--faded);
+}
+
+.receipt li {
+  padding: 0.75rem 0 0.375rem;
+}
+
+.receipt li.printing {
+  animation: print 0.5s steps(8);
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100%);
+    margin-bottom: -6rem;
+  }
+}
+
+.receipt h3 {
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.buy,
+.receipt dl div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.buy {
+  font-size: 0.9375rem;
+  grid-template-columns: 1.375rem minmax(0, 1fr) auto;
+  line-height: 1.3;
+  padding: 0.125rem 0;
+}
+
+/* Swiped with a highlighter */
+.buy .price,
+.everywhere .cheapest,
+.followed dd {
+  align-self: start;
+  background: linear-gradient(100deg, transparent 2%, var(--marker, #ddd0fb) 6% 95%, transparent 99%);
+  font-weight: 700;
+  margin: 0 -0.375rem;
+  padding: 0 0.375rem;
+}
+
+.receipt em {
+  color: inherit;
+}
+
+.everywhere {
+  color: var(--faded);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  gap: 0 0.875rem;
+  padding-left: 1.875rem;
+}
+
+.everywhere .cheapest {
+  color: var(--print);
+}
+
+.edit {
+  align-items: center;
+  display: flex;
+  margin-left: 1rem;
+}
+
+.edit span {
+  min-width: 1.75rem;
+  text-align: center;
+}
+
+.receipt button {
+  background: none;
+  border: 1.5px solid var(--print);
+  border-radius: 0.375rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.125rem 0.75rem 0;
+}
+
+.receipt .edit button {
+  border-color: transparent;
+}
+
+.edit button:disabled {
+  color: #a49dab;
+  cursor: default;
+}
+
+.edit button:nth-of-type(3) {
+  margin-left: auto;
+}
+
+.edit button:last-child {
+  margin-right: -0.5rem;
+}
+
+.receipt .edit button {
+  padding: 0.125rem 0.5rem 0;
+}
+
+@media (hover: hover) {
+  .receipt .edit button:hover:enabled,
+  .receipt button:hover:enabled {
+    background: rgb(35 31 51 / 0.08);
+  }
+}
+
+@media (pointer: fine) {
+  .edit button {
+    min-height: 2rem;
+    min-width: 2rem;
+  }
+}
+
+.totals {
+  border-top: 2px dashed var(--faded);
+  padding: 0.75rem 0 1rem;
+}
+
+.receipt dl div {
+  font-size: 1.125rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.125rem 0;
+}
+
+.receipt dt,
+.verdict strong {
+  text-transform: uppercase;
+}
+
+.receipt dt small {
+  color: var(--faded);
+  text-transform: none;
+}
+
+.followed {
+  font-weight: 700;
+}
+
+.totals label {
+  color: var(--faded);
+  display: block;
+  font-size: 0.9375rem;
+  margin-top: 0.75rem;
+}
+
+.receipt select {
+  background: none;
+  border: 1.5px solid var(--print);
+  border-radius: 0.375rem;
+  color: var(--print);
+  min-height: 2rem;
+  padding: 0 0.25rem;
+}
+
+.verdict {
+  border-bottom: 5px double var(--print);
+  border-top: 5px double var(--print);
+  margin-bottom: 0.75rem;
+  padding: 0.875rem 0 0.75rem;
+  text-align: center;
+}
+
+.verdict strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.stops {
+  display: grid;
+  gap: 0.25rem;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 0.75rem;
+}
+
+.receipt .stops button {
+  font-size: 0.875rem;
+  min-height: 2.25rem;
+  padding: 0.125rem 0 0;
+}
+
+.receipt button[aria-pressed="true"] {
+  background: var(--print);
+  color: var(--paper);
+}
+
+.note {
+  color: var(--faded);
+  font-size: 0.9375rem;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* The codes at the bottom. The barcode is real, and says something about the basket. */
+.codes {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  margin-top: 1.25rem;
+}
+
+figure {
+  display: grid;
+  font-size: 0.875rem;
+  gap: 0.25rem;
+  justify-items: center;
+}
+
+.codes svg {
+  display: block;
+  fill: var(--print);
+  max-width: 100%;
+  shape-rendering: crispEdges;
+}
+
+.receipt .barcode {
+  border: 0;
+  margin: 0 -0.625rem;
+  max-width: calc(100% + 1.25rem);
+  overflow: hidden;
+  padding: 0.375rem 0.625rem;
+  position: relative;
+}
+
+.barcode svg {
+  height: 3.25rem;
+}
+
+.barcode.scanning::after {
+  animation: scan 0.45s ease-in-out 2 alternate;
+  background: #ff2d2d;
+  box-shadow: 0 0 0.5rem 0.125rem rgb(255 45 45 / 0.7);
+  content: "";
+  height: 2px;
+  inset: 0.375rem 0 auto;
+  position: absolute;
+}
+
+@keyframes scan {
+  to {
+    transform: translateY(3.25rem);
+  }
+}
+
+.secret {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  min-height: 1.5rem;
+  text-align: center;
+}
+
+footer {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  padding: 1.5rem 0 0.75rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+/* Phones stack the stores in each row, and show the receipt when not searching. */
+@media (max-width: 47.99rem) {
+  .searching .receipt,
+  .heads {
+    display: none;
+  }
+
+  .rows {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .rows button {
+    border-radius: 1.25rem;
+    display: block;
+    overflow: hidden;
+  }
+
+  .cell {
+    gap: 0 0.75rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    padding: 0.5rem 1rem;
+  }
+
+  .cell .at {
+    color: var(--name);
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    grid-column: 1 / -1;
+  }
+
+  .cell .price small {
+    display: block;
+  }
+
+  .cell.none {
+    display: none;
+  }
+
+  .cell:first-child {
+    border-top: 0;
+  }
+
+  .add {
+    background: var(--accent);
+    color: var(--on-accent);
+    display: block;
+    padding: 0.625rem;
+  }
+
+  .page:not(.filled) .receipt {
+    order: 1;
+  }
+}
+
+@media (min-width: 64rem) {
+  main {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    grid-template-rows: auto 1fr;
+  }
+
+  main > * {
+    grid-column: 1;
+  }
+
+  .receipt {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt li.printing,
+  .barcode.scanning::after {
+    animation: none;
+  }
+}
