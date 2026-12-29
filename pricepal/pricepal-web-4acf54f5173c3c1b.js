@@ -194,6 +194,9 @@ function __wbg_get_imports() {
             const ret = arg0.classList;
             return ret;
         },
+        __wbg_clearTimeout_0f2aca2ebb5cc172: function(arg0, arg1) {
+            arg0.clearTimeout(arg1);
+        },
         __wbg_click_e752e8ab8f11b843: function(arg0) {
             arg0.click();
         },
@@ -716,7 +719,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 89, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 68, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_a737c5afcd47041b___convert__closures_____invoke_______true_);
             return ret;
         },

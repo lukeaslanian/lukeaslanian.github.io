@@ -9,21 +9,22 @@
     <meta name="theme-color" content="#1d241d" media="(prefers-color-scheme: dark)" />
     <title>PricePal: find the cheapest store for your shopping list</title>
     <link rel="icon" href="./icon-85af6754f33efc58.svg" integrity="sha384-qH81WchlKJjliaqSuWRIvWjUzR9MFB7TctwH9jTpPI1jsl8I1aCJyNI08F+mN+Sl"/>
-    <link rel="stylesheet" href="./style-1cb65c376b8dd4fc.css" integrity="sha384-VHk78/1CqUfv3EOxLT7IqR2Z58YQ3mhA+nnLcfMFeb3i0GCHC81MLwggu2np44B9"/>
+    <link rel="stylesheet" href="./style-d9d9b779f53ddc57.css" integrity="sha384-gY/J5/FACGOh83vXnpjeKZECTlsbpyy7kZ9Eh+QRISxDW2lbBWF1QH6JXi6AlJ/C"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
+    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     
 <script type="module">
-import init, * as bindings from './pricepal-web-7fea202e95ea4630.js';
+import init, * as bindings from './pricepal-web-4acf54f5173c3c1b.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-20ebd4242d0bb346_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-145ad94cbbe8df86_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -34,7 +35,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-7fea202e95ea4630.js" crossorigin="anonymous" integrity="sha384-qxll/+0n0+VxIiK/TV/alvJOtoNT4BN177Vy8zExdFqr2nCxsFe5xTnua0LdAnn6"><link rel="preload" href="./pricepal-web-20ebd4242d0bb346_bg.wasm" crossorigin="anonymous" integrity="sha384-W5l2z6tt1cXu0ryjuzCtqBZn30OC7IQ4ULDwwE0S89rPiRUHUF9ZerWqSe0vKbXd" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-4acf54f5173c3c1b.js" crossorigin="anonymous" integrity="sha384-aEjnkSK81r17RNWlSPk/gL3JOWJZ4DMFYY5cdEwKgz4Tr2RBsOIKSkfC5Viox2wi"><link rel="preload" href="./pricepal-web-145ad94cbbe8df86_bg.wasm" crossorigin="anonymous" integrity="sha384-Y1qaRGN+aY565wKlkU/VxjMg/we5whd883prackpwqtPSG7PUyIKq+58Mv4wb4wD" as="fetch" type="application/wasm"></head>
   <body>
     <noscript>PricePal needs JavaScript and WebAssembly to run.</noscript>
   </body>
