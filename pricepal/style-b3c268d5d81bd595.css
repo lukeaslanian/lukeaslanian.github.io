@@ -754,6 +754,10 @@ form[role="search"] {
   outline-offset: -3px;
 }
 
+.more {
+  justify-self: center;
+}
+
 .empty:not(.shelf) {
   color: var(--quiet);
 }

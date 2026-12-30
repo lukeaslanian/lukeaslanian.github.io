@@ -8,8 +8,28 @@
     <meta name="theme-color" content="#ddd5f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1d241d" media="(prefers-color-scheme: dark)" />
     <title>PricePal: find the cheapest store for your shopping list</title>
+    <script>
+      // Start downloading the prices now, without waiting for the app that reads them.
+      const live = "https://raw.githubusercontent.com/lukeaslanian/PricePal/master/src/pricepal/data/";
+      const get = async (folder, file) => {
+        const reply = await fetch(folder + file);
+        if (!reply.ok) throw Error(`${file} returned error ${reply.status}`);
+        return reply.arrayBuffer();
+      };
+      // A daily job puts new prices there. The copies published with the app are only spares.
+      const spare = (file) => get("data/", file);
+      const file = ["localhost", "127.0.0.1"].includes(location.hostname)
+        ? spare
+        : (name) => get(live, name).catch(() => spare(name));
+      const files = file("stores.json").then((stores) =>
+        JSON.parse(new TextDecoder().decode(stores)).map((store) => {
+          const name = `${store.toLowerCase()}.json`;
+          return [store, file(name), file(`history/${name}`)];
+        }),
+      );
+    </script>
     <link rel="icon" href="./icon-85af6754f33efc58.svg" integrity="sha384-qH81WchlKJjliaqSuWRIvWjUzR9MFB7TctwH9jTpPI1jsl8I1aCJyNI08F+mN+Sl"/>
-    <link rel="stylesheet" href="./style-1d8bdba6916b5531.css" integrity="sha384-KBpWvoRGJikE5vf8xq7yBpTM25KM/KJhv4R5OCCUKzduhdwEeenwnES8YKGuRJjV"/>
+    <link rel="stylesheet" href="./style-b3c268d5d81bd595.css" integrity="sha384-7JLY4j2r9TbPxhMbOCaB0F+CvPzsNXynPe9Ipol3DR39G7KFeyeT2sFvQEIqfhYU"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
@@ -17,14 +37,14 @@
     <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     
 <script type="module">
-import init, * as bindings from './pricepal-web-a1a34c90d32b8b83.js';
+import init, * as bindings from './pricepal-web-a8ca6ec03fd8ae99.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-d1435abfbf2ead30_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-3fdab596167d0c89_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -35,7 +55,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-a1a34c90d32b8b83.js" crossorigin="anonymous" integrity="sha384-paCya0tdSEcH9xpT/InBTcgDh6HsMvwn+p0IFVSXGwCi7npeGthr6z5IXp94C3ZZ"><link rel="preload" href="./pricepal-web-d1435abfbf2ead30_bg.wasm" crossorigin="anonymous" integrity="sha384-06NG2y6ROyfM2lomW2gkV6hLYWT9VM5N8yLWPW7Ww25uHM+NgDC+30HVR4RCm/Pj" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-a8ca6ec03fd8ae99.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-3fdab596167d0c89_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
   <body>
     <div class="canopy" aria-hidden="true"><div class="awning"></div></div>
     <div class="page" id="loading">
