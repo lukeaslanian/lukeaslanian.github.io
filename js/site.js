@@ -5,20 +5,18 @@
     root.dataset.theme = t;
     root.classList.toggle('dark', t === 'dark');
     try { localStorage.setItem('theme', t); } catch (e) {}
+    // The phone browser's own bar, in the page's color.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.body).backgroundColor);
     document.querySelectorAll('.themes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
   };
   const names = { matcha: 'Matcha', lavender: 'Lavender', dark: 'Dark' };
-  document.querySelectorAll('#appearance-switcher, #appearance-switcher-mobile').forEach((old) => {
-    const box = document.createElement('div');
-    box.className = 'themes';
-    for (const t of Object.keys(names)) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.dataset.t = t; b.title = names[t]; b.setAttribute('aria-label', `${names[t]} theme`);
-      b.addEventListener('click', () => set(t));
-      box.append(b);
-    }
-    old.after(box);
-  });
+  const box = document.querySelector('.themes');
+  if (box) for (const t of Object.keys(names)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.t = t; b.title = names[t]; b.setAttribute('aria-label', `${names[t]} theme`);
+    b.addEventListener('click', () => set(t));
+    box.append(b);
+  }
   set(root.dataset.theme || 'matcha');
 
   // The season, by the month: snow, blossoms, fireflies or leaves.

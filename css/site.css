@@ -1,6 +1,11 @@
 /* Fonts, served from this site: Newsreader for reading, Fraunces for the name (at the top too). */
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url(/fonts/newsreader.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  src: url(/fonts/newsreader.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* The same font with only the everyday characters, a much smaller file. The full one above is
+   fetched only when a page uses a character outside this range. */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(/fonts/newsreader-basic.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
 @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap;
   src: url(/fonts/fraunces-name.woff2) format("woff2"); }
 
@@ -33,11 +38,12 @@ h2 a:link, h2 a:visited { text-decoration: underline !important; text-decoration
 a:hover, a:focus-visible { color: var(--hover) !important; }
 nav a:link, nav a:visited { color: var(--name) !important; }
 
-/* The theme switcher (it takes the place of the theme's own light/dark button). */
-#appearance-switcher, #appearance-switcher-mobile { display: none !important; }
+/* The theme switcher; site.js fills it in. */
 .themes { display: inline-flex; gap: 8px; align-items: center; }
-.themes button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--text);
+.themes button { position: relative; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--text);
   opacity: .55; padding: 0; cursor: pointer; transition: opacity .15s ease, transform .15s ease; }
+/* A bigger area to tap than the circle that shows. */
+.themes button::after { content: ""; position: absolute; inset: -13px -6px; }
 .themes button:hover, .themes button[aria-pressed="true"] { opacity: 1; transform: scale(1.12); }
 .themes [data-t="matcha"] { background: linear-gradient(135deg, #bec9b7 50%, #a08ddc 50%); }
 .themes [data-t="lavender"] { background: linear-gradient(135deg, #d8cff0 50%, #9dbd7c 50%); }
