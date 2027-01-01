@@ -3,12 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans, H Mart and more." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#3e5030" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#344429" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans and H Mart in the DC area." />
+    <meta name="theme-color" content="#3e5030" />
     <title>PricePal: find the cheapest store for your shopping list</title>
     <script>
+      // The theme chosen last, here or elsewhere on lukeaslanian.com, or else one to suit the device.
+      // These colors are for the browser's own bars. The page's are in style.css.
+      const themes = { matcha: "#3e5030", lavender: "#4a3e74", dark: "#344429" };
+      const night = matchMedia("(prefers-color-scheme: dark)");
+      const savedTheme = () => {
+        try {
+          return localStorage.getItem("theme");
+        } catch {
+          return null; // The browser doesn't let pages keep anything.
+        }
+      };
+      const showTheme = (theme = savedTheme()) => {
+        if (!(theme in themes)) theme = night.matches ? "dark" : "matcha";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+        document.querySelector("[name='theme-color']").content = themes[theme];
+        for (const button of document.querySelectorAll(".themes button")) {
+          button.setAttribute("aria-pressed", button.dataset.theme === theme);
+        }
+      };
+      showTheme();
+      night.addEventListener("change", () => showTheme());
+      // Going back to this page doesn't always load it again.
+      addEventListener("pageshow", () => showTheme());
+
       // Start downloading the prices now, without waiting for the app that reads them.
       const live = "https://raw.githubusercontent.com/lukeaslanian/PricePal/master/src/pricepal/data/";
       const get = async (folder, file) => {
@@ -29,7 +52,7 @@
       );
     </script>
     <link rel="icon" href="./icon-3f0b202b5532a1a6.svg" integrity="sha384-YvyCDOxJiuuyhhG/8XCOGWUSaOf63T3JdW3hcGX8b6o5/i7R1c4QF53n88KfqONQ"/>
-    <link rel="stylesheet" href="./style-3a9c81b6a9ce0055.css" integrity="sha384-Dloh59t6OIL64EIKTB15s3mcAFChDY34MemUJRBDIfGUNLUQkj5UXpYDj1dVhNqH"/>
+    <link rel="stylesheet" href="./style-adc14235dc19179a.css" integrity="sha384-cM9BmaMxLIMrZ8Ko61hj1QKmmsnOBMprbe89mZJReYdsBF0gAThWOWztelsYo4In"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
@@ -44,7 +67,7 @@ window.wasmBindings = bindings;
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-84a543ed7a29946a_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-836ba0a2671abc23_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -55,11 +78,29 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-9f9d57c96e074e5e.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-84a543ed7a29946a_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-9f9d57c96e074e5e.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-836ba0a2671abc23_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
   <body>
     <header>
       <h1>PricePal</h1>
-      <p>Find the cheapest store for your groceries.</p>
+      <p>Find the cheapest groceries in the DC area.</p>
+      <div class="themes" role="group" aria-label="Color theme">
+        <button type="button" data-theme="matcha" title="Matcha" aria-label="Matcha theme"></button>
+        <button type="button" data-theme="lavender" title="Lavender" aria-label="Lavender theme"></button>
+        <button type="button" data-theme="dark" title="Dark" aria-label="Dark theme"></button>
+      </div>
+      <script>
+        showTheme(); // Marks the button for the theme that's showing.
+        document.querySelector(".themes").addEventListener("click", ({ target }) => {
+          const { theme } = target.dataset;
+          if (!theme) return;
+          showTheme(theme);
+          try {
+            localStorage.setItem("theme", theme);
+          } catch {
+            // It lasts until the page is closed.
+          }
+        });
+      </script>
     </header>
     <!-- Something to look at, and to type in, until the app replaces it. -->
     <div class="page" id="loading">

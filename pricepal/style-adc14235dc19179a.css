@@ -26,17 +26,22 @@
   src: url("fonts/courier-prime-bold.woff2") format("woff2");
 }
 
-/* The greens and violet are from lukeaslanian.com. Violet is for what can be pressed. */
-:root {
+/* The three themes are the ones on lukeaslanian.com, which index.html chooses between. Each is also
+   set on the button that chooses it, to show its colors there. */
+:root,
+[data-theme="matcha"] {
   --ground: #bec9b7;
   --ink: #1f281a;
   --quiet: #434d3b;
   --title: #2f4419;
+  /* Only for what can be pressed */
   --act: #3a2b80;
   --on-act: #fbf9f1;
   --card: #fbf9f1;
-  --hair: rgb(31 40 26 / 0.18);
+  --hair: rgb(var(--shade) / 0.18);
   --shine: rgb(255 255 255 / 0.35);
+  /* Shadows, as red, green and blue */
+  --shade: 31 40 26;
   /* Painted wood, for the shop sign, the shelves and the bar on phones */
   --wood: #2f4320;
   --wood-dark: #1f2f14;
@@ -53,41 +58,60 @@
   --ht-ink: #124a44;
   --hm: #eeceaf;
   --hm-ink: #6e340c;
-  /* The receipt is paper, so it keeps its colors in the dark. */
+  /* The receipt is paper, so it keeps its colors in every theme. */
   --paper: #fdfbf4;
   --print: #26261f;
   --faded: #62615a;
-  --gutter: clamp(1rem, 3vw, 2.5rem);
-  --serif: "Fraunces", Georgia, serif;
+  /* Half of the theme's button. The other half is --ground. */
+  --swatch: #a08ddc;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #1d241d;
-    --ink: #e6ebde;
-    --quiet: #adb7a4;
-    --title: #c9dea6;
-    --act: #d6caf8;
-    --on-act: #231f33;
-    --card: #2f392f;
-    --hair: rgb(230 235 222 / 0.16);
-    --shine: rgb(255 255 255 / 0.1);
-    --wood: #253619;
-    --wood-dark: #0e150a;
-    --tj: #55312d;
-    --tj-ink: #f4c3ba;
-    --wf: #34492b;
-    --wf-ink: #cfe3b4;
-    --ld: #2a4159;
-    --ld-ink: #c0d9f0;
-    --wg: #4b3f1c;
-    --wg-ink: #edda98;
-    --ht: #234640;
-    --ht-ink: #b5dfd5;
-    --hm: #553721;
-    --hm-ink: #f3c9a3;
-    --paper: #e9e4d6;
-  }
+/* Matcha the other way around: violet, with green for what can be pressed */
+[data-theme="lavender"] {
+  --ground: #d8cff0;
+  --ink: #231f33;
+  --quiet: #4a4463;
+  --title: #352a70;
+  --act: #284d14;
+  --shine: rgb(255 255 255 / 0.45);
+  --shade: 35 31 51;
+  --wood: #3c2f69;
+  --wood-dark: #271d49;
+  --swatch: #9dbd7c;
+}
+
+[data-theme="dark"] {
+  --ground: #1d241d;
+  --ink: #e6ebde;
+  --quiet: #adb7a4;
+  --title: #c9dea6;
+  --act: #d6caf8;
+  --on-act: #231f33;
+  --card: #2f392f;
+  --hair: rgb(230 235 222 / 0.16);
+  --shine: rgb(255 255 255 / 0.1);
+  --shade: 0 0 0;
+  --wood: #253619;
+  --wood-dark: #0e150a;
+  --tj: #55312d;
+  --tj-ink: #f4c3ba;
+  --wf: #34492b;
+  --wf-ink: #cfe3b4;
+  --ld: #2a4159;
+  --ld-ink: #c0d9f0;
+  --wg: #4b3f1c;
+  --wg-ink: #edda98;
+  --ht: #234640;
+  --ht-ink: #b5dfd5;
+  --hm: #553721;
+  --hm-ink: #f3c9a3;
+  --paper: #e9e4d6;
+  --swatch: #c9dea6;
+}
+
+:root {
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --serif: "Fraunces", Georgia, serif;
 }
 
 /* Each store's colors: its sign and labels, and its highlights and bars on the receipt */
@@ -197,7 +221,7 @@ textarea {
   background: var(--card);
   border: 1px solid var(--quiet);
   border-radius: 0.375rem;
-  box-shadow: inset 0 1px 3px rgb(31 40 26 / 0.18);
+  box-shadow: inset 0 1px 3px rgb(var(--shade) / 0.18);
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
 }
@@ -289,7 +313,7 @@ header {
   align-items: baseline;
   background: linear-gradient(rgb(255 255 255 / 0.07), transparent) var(--wood);
   border-bottom: 0.3125rem solid var(--wood-dark);
-  box-shadow: 0 0.25rem 0.75rem rgb(31 40 26 / 0.3);
+  box-shadow: 0 0.25rem 0.75rem rgb(var(--shade) / 0.3);
   color: var(--on-wood);
   display: flex;
   flex-wrap: wrap;
@@ -299,7 +323,7 @@ header {
 }
 
 header::before {
-  border: 1px solid rgb(246 242 228 / 0.35);
+  border: 1px solid color-mix(in srgb, var(--on-wood), transparent 65%);
   content: "";
   inset: 0.5rem;
   pointer-events: none;
@@ -312,7 +336,46 @@ h1 {
 }
 
 header p {
-  color: #d5dcc8;
+  color: color-mix(in srgb, var(--on-wood), var(--wood) 15%);
+}
+
+header :focus-visible {
+  outline-color: var(--on-wood);
+  outline-offset: 5px;
+}
+
+/* A round sample of each theme's paint, with a ring around the one in use */
+.themes {
+  --ring: var(--wood);
+  align-self: center;
+  display: flex;
+  gap: 0.875rem;
+  margin: 0 0.25rem 0 auto;
+}
+
+.themes button {
+  background: linear-gradient(135deg, var(--ground) 50%, var(--swatch) 50%);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-wood), transparent 50%);
+  height: 1.375rem;
+  min-height: 0;
+  padding: 0;
+  position: relative;
+  width: 1.375rem;
+}
+
+.themes [aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--ring),
+    0 0 0 4px var(--on-wood);
+}
+
+/* Easier to tap than it looks */
+.themes button::after {
+  content: "";
+  inset: -0.75rem -0.4375rem;
+  position: absolute;
 }
 
 .page {
@@ -385,7 +448,7 @@ form[role="search"] input {
   border-radius: 0.375rem;
   box-shadow:
     0 1px 0 var(--shine),
-    0 0.5rem 1rem -0.5rem rgb(31 40 26 / 0.6);
+    0 0.5rem 1rem -0.5rem rgb(var(--shade) / 0.6);
   display: grid;
   grid-auto-rows: var(--row);
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -401,7 +464,7 @@ form[role="search"] input {
 
 /* The lip that keeps the labels in */
 .shelf li::after {
-  background: linear-gradient(#5d7549, var(--wood) 45%, var(--wood-dark));
+  background: linear-gradient(color-mix(in srgb, var(--wood), #fff 25%), var(--wood) 45%, var(--wood-dark));
   bottom: 0;
   content: "";
   height: var(--lip);
@@ -538,7 +601,7 @@ form[role="search"] input {
   box-shadow:
     inset 0 0 0 0.1875rem var(--back),
     inset 0 0 0 calc(0.1875rem + 1px) color-mix(in srgb, var(--name), transparent 55%),
-    0 1px 2px rgb(31 40 26 / 0.35);
+    0 1px 2px rgb(var(--shade) / 0.35);
   color: var(--name);
   padding: 0.25rem;
 }
@@ -618,7 +681,7 @@ form[role="search"] input {
 .rows {
   background: var(--card);
   border-radius: 0 0 0.375rem 0.375rem;
-  box-shadow: 0 1px 2px rgb(31 40 26 / 0.3);
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.3);
 }
 
 .rows li + li {
@@ -771,7 +834,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(15 21 12 / 0.6);
+  background: rgb(var(--shade) / 0.65);
 }
 
 dialog .title {
@@ -865,7 +928,7 @@ fieldset .price {
 }
 
 .slot {
-  background: linear-gradient(#0f130c, #2a3024);
+  background: linear-gradient(rgb(0 0 0 / 0.6), transparent) var(--wood-dark);
   border-radius: 0.4375rem;
   box-shadow: 0 1px 0 var(--shine);
   height: 0.875rem;
@@ -873,8 +936,8 @@ fieldset .price {
 
 .paper {
   --tooth: 0.375rem;
-  background: linear-gradient(rgb(31 40 26 / 0.25), transparent 0.75rem) var(--paper);
-  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(31 40 26 / 0.5);
+  background: linear-gradient(rgb(var(--shade) / 0.25), transparent 0.75rem) var(--paper);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(var(--shade) / 0.5);
   margin: -0.4375rem 0.875rem var(--tooth);
   padding: 1.75rem 1.125rem 0.625rem;
   position: relative;
@@ -891,7 +954,7 @@ fieldset .price {
 }
 
 .receipt :focus-visible {
-  outline-color: #3a2b80;
+  outline-color: var(--print);
 }
 
 .receipt h3 {
@@ -1244,7 +1307,7 @@ fieldset .price {
 
 @media (hover: hover) {
   .receipt button:not(.main, .barcode, [aria-pressed="true"]):hover:enabled {
-    background-color: rgb(31 40 26 / 0.07);
+    background-color: rgb(var(--shade) / 0.07);
   }
 }
 
@@ -1377,7 +1440,7 @@ footer a {
   .rows button {
     background: var(--card);
     border-radius: 0.375rem;
-    box-shadow: 0 1px 2px rgb(31 40 26 / 0.3);
+    box-shadow: 0 1px 2px rgb(var(--shade) / 0.3);
     grid-template-columns: minmax(0, 1fr);
     overflow: clip;
   }
@@ -1437,6 +1500,8 @@ footer a {
 
   header p {
     font-size: 0.9375rem;
+    order: 1;
+    width: 100%;
   }
 
   .page {
@@ -1471,8 +1536,8 @@ footer a {
     border-radius: 0.5rem;
     bottom: 0.625rem;
     box-shadow:
-      inset 0 0 0 1px rgb(246 242 228 / 0.3),
-      0 0.25rem 1rem rgb(15 21 12 / 0.45);
+      inset 0 0 0 1px color-mix(in srgb, var(--on-wood), transparent 70%),
+      0 0.25rem 1rem rgb(var(--shade) / 0.5);
     color: var(--on-wood);
     display: flex;
     gap: 0.75rem;
@@ -1495,7 +1560,7 @@ footer a {
   .bar button {
     background: var(--on-wood);
     border: 0;
-    color: #1f281a;
+    color: var(--wood-dark);
     font-weight: 600;
   }
 
