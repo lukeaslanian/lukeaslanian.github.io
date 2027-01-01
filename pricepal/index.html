@@ -67,7 +67,7 @@ window.wasmBindings = bindings;
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-e326e0343921222d_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-4259f267b87d8c81_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -78,7 +78,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-0f6fb3851f26cdb5.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-e326e0343921222d_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-0f6fb3851f26cdb5.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-4259f267b87d8c81_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
   <body>
     <header>
       <h1>PricePal</h1>
