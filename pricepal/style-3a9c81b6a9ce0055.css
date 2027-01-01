@@ -26,39 +26,37 @@
   src: url("fonts/courier-prime-bold.woff2") format("woff2");
 }
 
+/* The greens and violet are from lukeaslanian.com. Violet is for what can be pressed. */
 :root {
-  --ground: #ddd5f3;
-  --field: #fbf9ff;
-  --ink: #231f33;
-  --quiet: #575069;
-  --accent: #3a2b80;
-  --on-accent: #fff;
-  --cream: #fffaf0;
-  --bay: #bcaee4;
-  --rail: #f4f0fd;
-  --edge: #fff;
-  --tj: #f8cfca;
-  --tj-ink: #86191f;
-  --tj-line: #e8b1ab;
-  --wf: #d0e3bf;
-  --wf-ink: #2c4a14;
-  --wf-line: #b1cb9b;
-  --ld: #c7dcf7;
-  --ld-ink: #123f7d;
-  --ld-line: #a3c1e6;
-  --wg: #f3e3ad;
-  --wg-ink: #574100;
-  --wg-line: #dcc884;
-  --ht: #bfe5de;
-  --ht-ink: #0d4a44;
-  --ht-line: #98cdc4;
-  --hm: #fad6b8;
-  --hm-ink: #7a3303;
-  --hm-line: #e8b78f;
+  --ground: #bec9b7;
+  --ink: #1f281a;
+  --quiet: #434d3b;
+  --title: #2f4419;
+  --act: #3a2b80;
+  --on-act: #fbf9f1;
+  --card: #fbf9f1;
+  --hair: rgb(31 40 26 / 0.18);
+  --shine: rgb(255 255 255 / 0.35);
+  /* Painted wood, for the shop sign, the shelves and the bar on phones */
+  --wood: #2f4320;
+  --wood-dark: #1f2f14;
+  --on-wood: #f6f2e4;
+  --tj: #edcfc7;
+  --tj-ink: #74261d;
+  --wf: #cddcb8;
+  --wf-ink: #2c471b;
+  --ld: #c6d7e6;
+  --ld-ink: #1b4066;
+  --wg: #ebdcab;
+  --wg-ink: #564204;
+  --ht: #bfdad3;
+  --ht-ink: #124a44;
+  --hm: #eeceaf;
+  --hm-ink: #6e340c;
   /* The receipt is paper, so it keeps its colors in the dark. */
-  --paper: #fffdf6;
-  --print: #2b2833;
-  --faded: #655f6e;
+  --paper: #fdfbf4;
+  --print: #26261f;
+  --faded: #62615a;
   --gutter: clamp(1rem, 3vw, 2.5rem);
   --serif: "Fraunces", Georgia, serif;
 }
@@ -66,90 +64,73 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --ground: #1d241d;
-    --field: #2a332a;
     --ink: #e6ebde;
-    --quiet: #b3bcab;
-    --accent: #d6caf8;
-    --on-accent: #231f33;
-    --cream: #d9d3c4;
-    --bay: #151b16;
-    --rail: #2f392f;
-    --edge: #475346;
-    --tj: #4b2b2d;
-    --tj-ink: #ffb9b3;
-    --tj-line: #683f41;
-    --wf: #2c4229;
-    --wf-ink: #c9dea6;
-    --wf-line: #43593f;
-    --ld: #263b54;
-    --ld-ink: #b5d3fa;
-    --ld-line: #3d5674;
-    --wg: #453a1a;
-    --wg-ink: #f0dc98;
-    --wg-line: #63552c;
-    --ht: #1f423f;
-    --ht-ink: #aee3da;
-    --ht-line: #365e5a;
-    --hm: #4e3220;
-    --hm-ink: #ffcda4;
-    --hm-line: #6e4a33;
-    --paper: #ece6d8;
+    --quiet: #adb7a4;
+    --title: #c9dea6;
+    --act: #d6caf8;
+    --on-act: #231f33;
+    --card: #2f392f;
+    --hair: rgb(230 235 222 / 0.16);
+    --shine: rgb(255 255 255 / 0.1);
+    --wood: #253619;
+    --wood-dark: #0e150a;
+    --tj: #55312d;
+    --tj-ink: #f4c3ba;
+    --wf: #34492b;
+    --wf-ink: #cfe3b4;
+    --ld: #2a4159;
+    --ld-ink: #c0d9f0;
+    --wg: #4b3f1c;
+    --wg-ink: #edda98;
+    --ht: #234640;
+    --ht-ink: #b5dfd5;
+    --hm: #553721;
+    --hm-ink: #f3c9a3;
+    --paper: #e9e4d6;
   }
 }
 
-/* Each store's colors: its cards, its grocery bag, and the highlighter on the receipt */
+/* Each store's colors: its sign and labels, and its highlights and bars on the receipt */
 .tj {
   --back: var(--tj);
   --name: var(--tj-ink);
-  --line: var(--tj-line);
-  --front: #e57f7a;
-  --side: #c95f5d;
-  --marker: #f9b9b3;
+  --marker: #f0cfc7;
+  --bar: #b75b50;
 }
 
 .wf {
   --back: var(--wf);
   --name: var(--wf-ink);
-  --line: var(--wf-line);
-  --front: #7fae63;
-  --side: #64924a;
-  --marker: #bfe0a2;
+  --marker: #cfe0b9;
+  --bar: #6b9254;
 }
 
 .ld {
   --back: var(--ld);
   --name: var(--ld-ink);
-  --line: var(--ld-line);
-  --front: #6f9fd8;
-  --side: #5582bb;
-  --marker: #b3d2f8;
+  --marker: #c8daea;
+  --bar: #5483b1;
 }
 
 .wg {
   --back: var(--wg);
   --name: var(--wg-ink);
-  --line: var(--wg-line);
-  --front: #d9b64c;
-  --side: #bb9833;
-  --marker: #f6df8e;
+  --marker: #eedfa9;
+  --bar: #b8953a;
 }
 
 .ht {
   --back: var(--ht);
   --name: var(--ht-ink);
-  --line: var(--ht-line);
-  --front: #55b0a4;
-  --side: #3b9388;
-  --marker: #a5e0d6;
+  --marker: #c0dfd7;
+  --bar: #459184;
 }
 
 .hm {
   --back: var(--hm);
   --name: var(--hm-ink);
-  --line: var(--hm-line);
-  --front: #e8965a;
-  --side: #cb7a40;
-  --marker: #fcc797;
+  --marker: #f2d1b1;
+  --bar: #c77f45;
 }
 
 *,
@@ -184,18 +165,25 @@ textarea {
 
 button {
   background: none;
-  border: 2px solid var(--accent);
-  border-radius: 0.75rem;
+  border: 1px solid;
+  border-radius: 0.375rem;
   cursor: pointer;
   min-height: 2.75rem;
   padding: 0 1rem;
 }
 
+@media (hover: hover) {
+  button:hover {
+    background-color: color-mix(in srgb, currentcolor 9%, transparent);
+  }
+}
+
 button.main,
 .row button[aria-pressed="true"],
 .title button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--on-act);
   font-weight: 600;
 }
 
@@ -203,17 +191,33 @@ button.quiet {
   border-color: transparent;
 }
 
-input[type="text"],
+input:not([type="checkbox"], [type="radio"]),
 textarea {
-  background: var(--field);
-  border: 2px solid var(--accent);
-  border-radius: 0.75rem;
+  appearance: none;
+  background: var(--card);
+  border: 1px solid var(--quiet);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 1px 3px rgb(31 40 26 / 0.18);
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
 }
 
+::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+[type="checkbox"],
+[type="radio"] {
+  accent-color: var(--name);
+  cursor: pointer;
+  flex: none;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--act);
   outline-offset: 2px;
 }
 
@@ -235,6 +239,7 @@ h2 {
 }
 
 h2 {
+  color: var(--title);
   font-size: 1.625rem;
 }
 
@@ -279,59 +284,41 @@ em {
   white-space: nowrap;
 }
 
-/* A shop awning over the page, with a stripe for each store */
-.canopy {
-  filter: drop-shadow(0 0.375rem 0.375rem rgb(35 31 51 / 0.18));
+/* The shop's sign, with a fine line painted around it */
+header {
+  align-items: baseline;
+  background: linear-gradient(rgb(255 255 255 / 0.07), transparent) var(--wood);
+  border-bottom: 0.3125rem solid var(--wood-dark);
+  box-shadow: 0 0.25rem 0.75rem rgb(31 40 26 / 0.3);
+  color: var(--on-wood);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 1.5rem max(var(--gutter), (100% - 85rem) / 2) 1.375rem;
+  position: relative;
 }
 
-.awning {
-  --wide: 3.5rem;
-  --round: calc(var(--wide) / 2);
-  background:
-    linear-gradient(
-      rgb(255 255 255 / 0.3),
-      rgb(255 255 255 / 0) calc(100% - 2.25rem),
-      rgb(35 31 51 / 0.12) 0,
-      rgb(35 31 51 / 0) calc(100% - 1.5rem)
-    ),
-    linear-gradient(
-        90deg,
-        #f3a8a1 10%,
-        var(--cream) 0 20%,
-        #f3d676 0 30%,
-        var(--cream) 0 40%,
-        #afd38f 0 50%,
-        var(--cream) 0 60%,
-        #a1c6f3 0 70%,
-        var(--cream) 0 80%,
-        #f8b683 0 90%,
-        var(--cream) 0
-      )
-      50% 0 / calc(10 * var(--wide)) 100%;
-  height: 5rem;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--round) + 1px) no-repeat,
-    radial-gradient(circle at 50% 0, #000 calc(var(--round) - 0.5px), transparent var(--round))
-      calc(50% + var(--round)) 100% / var(--wide) var(--round) repeat-x;
+header::before {
+  border: 1px solid rgb(246 242 228 / 0.35);
+  content: "";
+  inset: 0.5rem;
+  pointer-events: none;
+  position: absolute;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.75rem + 1.6vw, 2.875rem);
+  line-height: 1;
+}
+
+header p {
+  color: #d5dcc8;
 }
 
 .page {
   margin: 0 auto;
   max-width: 90rem;
-  padding: 1.25rem var(--gutter);
-}
-
-header {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
-h1 {
-  color: var(--accent);
-  font-size: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  padding: 1.5rem var(--gutter);
 }
 
 main {
@@ -362,30 +349,22 @@ main {
   gap: 1rem;
 }
 
-.browse p {
+.find p {
   color: var(--quiet);
-}
-
-#search {
-  appearance: none;
-  background: var(--field);
-  border: 2px solid var(--accent);
-  border-radius: 1rem;
-  font-size: 1.25rem;
-  padding: 0.875rem 1.125rem;
-  width: 100%;
-}
-
-#search::placeholder {
-  color: var(--quiet);
-}
-
-#search::-webkit-search-cancel-button {
-  display: none;
 }
 
 form[role="search"] {
   position: relative;
+}
+
+form[role="search"] input {
+  font-size: 1.25rem;
+  padding: 0.8125rem 1rem;
+  width: 100%;
+}
+
+::-webkit-search-cancel-button {
+  display: none;
 }
 
 .clear {
@@ -394,135 +373,152 @@ form[role="search"] {
   height: 2.75rem;
   margin: auto 0;
   position: absolute;
-  right: 0.5rem;
+  right: 0.375rem;
   top: 0;
 }
 
-.status {
-  padding: 1rem 0;
-}
-
-/* The shelf: each thing stands on a rail that holds its price tag, as in a shop. */
+/* The shelf's edge: paper price labels, held in rails */
 .shelf {
-  background: var(--rail);
-  border-radius: 1.25rem;
-  box-shadow: 0 0.5rem 1rem -0.375rem rgb(35 31 51 / 0.35);
+  --row: 6.5rem;
+  --lip: 0.4375rem;
+  background: var(--wood);
+  border-radius: 0.375rem;
+  box-shadow:
+    0 1px 0 var(--shine),
+    0 0.5rem 1rem -0.5rem rgb(31 40 26 / 0.6);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   overflow: clip;
+  padding: 0 0.25rem;
 }
 
-.shelf.empty {
-  background:
-    linear-gradient(rgb(35 31 51 / 0.28), transparent 1.25rem) 0 0 / 100% 9.75rem,
-    linear-gradient(var(--bay) 5.25rem, var(--edge) 0 5.5rem, var(--rail) 0) 0 0 / 100% 9.75rem;
-  height: 39rem;
+.shelf li {
+  display: grid;
+  padding: 0.375rem 0.125rem var(--lip);
+  position: relative;
+}
+
+/* The lip that keeps the labels in */
+.shelf li::after {
+  background: linear-gradient(#5d7549, var(--wood) 45%, var(--wood-dark));
+  bottom: 0;
+  content: "";
+  height: var(--lip);
+  inset-inline: 0;
+  position: absolute;
+}
+
+.shelf li:empty::before,
+.shelf button {
+  background: var(--card);
+  border: 0;
+  border-radius: 0.125rem 0.125rem 0 0;
+}
+
+/* Blank labels, until the prices arrive */
+.shelf li:empty::before {
+  content: "";
 }
 
 .shelf button {
-  border: 0;
-  border-radius: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: clip;
   padding: 0;
-  width: 100%;
-}
-
-.shelf li:nth-child(n + 17) {
-  display: none;
-}
-
-.art {
-  background: linear-gradient(rgb(35 31 51 / 0.28), transparent 1.25rem), var(--bay);
-  border-bottom: 0.25rem solid var(--edge);
-  display: grid;
-  justify-items: center;
-  padding: 1.125rem 0 0;
   position: relative;
-  width: 100%;
+  text-align: left;
 }
 
-.art svg {
-  display: block;
-  height: auto;
-  width: 4.125rem;
-}
-
-.tag {
-  background: var(--back, var(--field));
-  border-radius: 0.375rem;
-  box-shadow: 0 1px 2px rgb(35 31 51 / 0.25);
-  color: var(--name, var(--quiet));
-  display: grid;
-  flex: 1;
-  line-height: 1.25;
-  margin: 0.375rem;
-  padding: 0.375rem 0.125rem;
-  width: calc(100% - 0.75rem);
-}
-
-.tag b {
+.shelf b {
   font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.1;
+  padding: 0.4375rem 1.375rem 0 0.5rem;
 }
 
-.tag strong {
-  font-size: clamp(0.875rem, 4.75cqi, 1.0625rem);
+.shelf strong {
+  align-self: end;
+  font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  padding: 0 0.5rem 0.25rem;
+  white-space: nowrap;
 }
 
-.tag small {
+.shelf sup {
+  font-size: 0.5625em;
+  line-height: 0;
+  margin-left: 0.0625em;
+  vertical-align: 0.6em;
+}
+
+/* Only for screen readers, and for copying */
+.point {
+  font-size: 0;
+}
+
+.shelf strong small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.shelf .at {
+  background: var(--back, transparent);
+  color: var(--name, var(--quiet));
   font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.25rem 0.5rem 0.3125rem;
+  white-space: nowrap;
 }
 
-/* Things on the list have been taken off the shelf. */
-.shelf [aria-pressed="true"] .art svg {
-  opacity: 0.35;
-}
-
-.shelf [aria-pressed="true"] .art::after,
-.bag input:checked::after {
-  content: "✓";
-}
-
-.shelf [aria-pressed="true"] .art::after,
-.bag input {
-  background: var(--accent);
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  color: var(--on-accent);
+/* What's on the list already */
+.shelf button::after {
+  color: var(--act);
+  content: "+";
   display: grid;
-  font-weight: 700;
-  height: 1.75rem;
+  font-size: 1.125rem;
+  height: 1.25rem;
+  line-height: 1;
   place-items: center;
   position: absolute;
-  width: 1.75rem;
+  right: 0.1875rem;
+  top: 0.1875rem;
+  width: 1.25rem;
 }
 
-.shelf [aria-pressed="true"] .art::after {
-  left: calc(50% + 0.375rem);
-  top: 0.75rem;
+.shelf [aria-pressed="true"]::before {
+  border: 2px solid var(--act);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.shelf [aria-pressed="true"]::after {
+  background: var(--act);
+  border-radius: 0.1875rem;
+  color: var(--on-act);
+  content: "✓";
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 @media (hover: hover) {
-  .shelf button:hover .art svg {
-    transform: translateY(-0.25rem);
+  .shelf button:hover {
+    background: color-mix(in srgb, var(--card), var(--act) 8%);
   }
-}
-
-.art svg {
-  transition:
-    transform 0.15s,
-    opacity 0.15s;
 }
 
 .shelf button:focus-visible {
   outline-offset: -3px;
 }
 
-/* The stores, as grocery bags */
+/* The stores, as enamel signs with a line around the edge */
 .stores {
   display: grid;
   gap: 0.25rem;
@@ -531,123 +527,74 @@ form[role="search"] {
 
 .stores ul {
   display: grid;
-  gap: 1rem 0.75rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 0.75rem;
 }
 
 .stores li {
-  text-align: center;
+  background: var(--back);
+  border-radius: 0.25rem;
+  box-shadow:
+    inset 0 0 0 0.1875rem var(--back),
+    inset 0 0 0 calc(0.1875rem + 1px) color-mix(in srgb, var(--name), transparent 55%),
+    0 1px 2px rgb(31 40 26 / 0.35);
+  color: var(--name);
+  padding: 0.25rem;
 }
 
 .stores label {
+  align-items: start;
   cursor: pointer;
-}
-
-.stores .bag {
-  display: block;
-  margin: 0 auto;
-  max-width: 7.5rem;
-  position: relative;
-}
-
-.bag svg {
-  display: block;
-  height: auto;
-  width: 100%;
-}
-
-.front {
-  fill: var(--front);
-}
-
-.side {
-  fill: var(--side);
-}
-
-.floor {
-  display: none;
+  display: grid;
+  gap: 0 0.5rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0.5rem 0.375rem 0.4375rem;
 }
 
 .stores b {
-  background: var(--back);
-  border-radius: 0.375rem;
-  bottom: 0.875rem;
-  color: var(--name);
-  display: grid;
   font-family: var(--serif);
-  font-size: 0.9375rem;
   font-weight: 600;
-  height: 2.5rem;
-  left: 11%;
-  line-height: 1.05;
-  place-items: center;
-  position: absolute;
-  width: 59%;
-}
-
-.check input {
-  accent-color: var(--accent);
-  height: 1.25rem;
-  width: 1.25rem;
-}
-
-.bag input {
-  appearance: none;
-  bottom: 3.75rem;
-  cursor: pointer;
-  right: 12%;
-  z-index: 1;
-}
-
-.bag input:not(:checked) {
-  background: var(--field);
+  line-height: 1.25;
 }
 
 .stores small {
-  display: block;
-  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  grid-column: 2;
+  line-height: 1.3;
 }
 
-.check {
+.stores .prime {
   align-items: center;
-  display: flex;
+  border-top: 1px solid color-mix(in srgb, var(--name), transparent 65%);
   font-size: 0.875rem;
-  gap: 0.375rem;
-  justify-content: center;
-  margin: 0 -0.5rem;
-  min-height: 2.75rem;
-  white-space: nowrap;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.375rem 0;
 }
 
-.off .bag span {
-  opacity: 0.35;
-}
-
-.off b {
-  opacity: 0.7;
-}
-
-.off small {
+.stores .off {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--quiet);
   color: var(--quiet);
 }
 
 /* Search results: a column for each store, and a row for each thing */
 .results {
-  --columns: repeat(var(--stores), minmax(0, 1fr)) 4.5rem;
+  --columns: repeat(var(--stores), minmax(0, 1fr)) 4.75rem;
   display: grid;
   gap: 1rem;
 }
 
-.results > div,
-.rows {
-  border-radius: 1.25rem;
+.heads,
+.rows button {
+  display: grid;
+  grid-template-columns: var(--columns);
 }
 
 .heads {
-  background: var(--ground);
-  display: grid;
-  grid-template-columns: var(--columns);
+  background: var(--card);
+  border-radius: 0.375rem 0.375rem 0 0;
+  gap: 0 1px;
   margin-bottom: -1rem;
   position: sticky;
   top: 0;
@@ -658,33 +605,29 @@ form[role="search"] {
   background: var(--back);
   color: var(--name);
   font-family: var(--serif);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.1;
-  padding: 0.875rem 0.75rem 0.625rem;
+  padding: 0.75rem 0.75rem 0.625rem;
 }
 
 .heads b:first-child {
-  border-top-left-radius: 1.25rem;
+  border-top-left-radius: 0.375rem;
 }
 
-.heads b:nth-last-child(2) {
-  border-top-right-radius: 1.25rem;
+.rows {
+  background: var(--card);
+  border-radius: 0 0 0.375rem 0.375rem;
+  box-shadow: 0 1px 2px rgb(31 40 26 / 0.3);
 }
 
-.rows li:last-child .cell:first-child {
-  border-bottom-left-radius: 1.25rem;
-}
-
-.rows li:last-child .cell:nth-last-child(2) {
-  border-bottom-right-radius: 1.25rem;
+.rows li + li {
+  border-top: 1px solid var(--hair);
 }
 
 .rows button {
   border: 0;
   border-radius: 0;
-  display: grid;
-  grid-template-columns: var(--columns);
   padding: 0;
   text-align: left;
   width: 100%;
@@ -692,11 +635,10 @@ form[role="search"] {
 
 .cell {
   align-content: start;
-  background: var(--back);
-  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--hair);
   display: grid;
   gap: 0.125rem;
-  padding: 0.625rem 0.75rem;
+  padding: 0.6875rem 0.75rem;
 }
 
 .cell .at {
@@ -709,7 +651,12 @@ form[role="search"] {
   letter-spacing: -0.02em;
 }
 
+.cell small {
+  color: var(--quiet);
+}
+
 .price small {
+  display: block;
   white-space: nowrap;
 }
 
@@ -722,20 +669,29 @@ form[role="search"] {
   display: block;
 }
 
+/* The lowest price in the row */
+.cell.best {
+  background: color-mix(in srgb, var(--card), var(--back) 55%);
+}
+
 .cell.best strong {
   background: var(--name);
-  border-radius: 0.375rem;
-  color: var(--back);
+  border-radius: 0.1875rem;
+  color: var(--card);
   padding: 0 0.375rem;
+}
+
+.cell.best small {
+  color: inherit;
 }
 
 .add {
   align-self: center;
-  background: var(--accent);
-  border-radius: 0.75rem;
-  color: var(--on-accent);
+  background: var(--act);
+  border-radius: 0.375rem;
+  color: var(--on-act);
   font-weight: 600;
-  justify-self: end;
+  justify-self: center;
   padding: 0.375rem 0.75rem;
   text-align: center;
 }
@@ -745,8 +701,8 @@ form[role="search"] {
 }
 
 @media (hover: hover) {
-  .rows button:hover .cell {
-    background: color-mix(in srgb, var(--back), var(--line) 45%);
+  .rows button:hover {
+    background: color-mix(in srgb, var(--card), var(--act) 6%);
   }
 }
 
@@ -758,10 +714,6 @@ form[role="search"] {
   justify-self: center;
 }
 
-.empty:not(.shelf) {
-  color: var(--quiet);
-}
-
 /* Only phones need the answer kept in sight. */
 .bar {
   display: none;
@@ -770,17 +722,17 @@ form[role="search"] {
 /* What just happened, over the bottom of the page for a moment */
 .toast {
   align-items: center;
-  background: var(--accent);
-  border-radius: 0.875rem;
+  background: var(--print);
+  border-radius: 0.375rem;
   bottom: 1rem;
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
-  color: var(--on-accent);
+  box-shadow: 0 0.375rem 1.25rem rgb(0 0 0 / 0.35);
+  color: #fdfbf4;
   display: flex;
   gap: 0.5rem;
   left: 50%;
   max-width: calc(100vw - 2rem);
   overflow-wrap: anywhere;
-  padding: 0.25rem 0.375rem 0.25rem 1.125rem;
+  padding: 0.1875rem 0.25rem 0.1875rem 1rem;
   pointer-events: none;
   position: fixed;
   transform: translateX(-50%);
@@ -809,7 +761,7 @@ form[role="search"] {
 dialog {
   background: var(--ground);
   border: 0;
-  border-radius: 1.25rem;
+  border-radius: 0.5rem;
   color: inherit;
   margin: auto;
   max-height: 92dvh;
@@ -819,7 +771,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(20 16 32 / 0.55);
+  background: rgb(15 21 12 / 0.6);
 }
 
 dialog .title {
@@ -848,7 +800,7 @@ dialog .title {
 }
 
 .tabs button[aria-pressed="true"] {
-  border-color: var(--name);
+  box-shadow: inset 0 0 0 2px var(--name);
 }
 
 .tabs b {
@@ -861,9 +813,9 @@ dialog .title {
 }
 
 fieldset {
-  background: var(--back);
+  background: var(--card);
   border: 0;
-  border-radius: 1rem;
+  border-radius: 0.375rem;
   overflow: clip;
   padding: 0;
 }
@@ -878,18 +830,16 @@ fieldset label {
 }
 
 fieldset label + label {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hair);
 }
 
 fieldset label:has(:checked) {
-  background: color-mix(in srgb, var(--back), var(--line) 50%);
+  background: var(--back);
+  color: var(--name);
 }
 
 fieldset input {
-  accent-color: var(--name);
-  height: 1.25rem;
   margin-top: 0.125rem;
-  width: 1.25rem;
 }
 
 fieldset .name {
@@ -905,66 +855,39 @@ fieldset .price {
   text-align: right;
 }
 
-/* The receipt, coming out of a printer */
+/* The receipt, coming out of a slot */
 .receipt {
   color: var(--print);
   font-family: "Courier Prime", "Courier New", monospace;
   margin: 0 auto;
-  max-width: 33rem;
+  max-width: 31rem;
   width: 100%;
 }
 
-.printer {
-  background: linear-gradient(#716988, #514b66 45%, #3a354a);
-  border-radius: 1rem 1rem 0.625rem 0.625rem;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 0.375rem 0.75rem rgb(35 31 51 / 0.3);
-  height: 3.25rem;
-  position: relative;
-}
-
-/* The slot, and a light that says it's on */
-.printer::before {
-  background: #17141f;
-  border-radius: 0.25rem;
-  bottom: 0.625rem;
-  content: "";
-  height: 0.5rem;
-  inset-inline: 0.75rem;
-  position: absolute;
-}
-
-.printer::after {
-  background: #a8e58a;
-  border-radius: 50%;
-  box-shadow: 0 0 0.375rem #a8e58a;
-  content: "";
-  height: 0.4375rem;
-  position: absolute;
-  right: 1.125rem;
-  top: 0.8125rem;
-  width: 0.4375rem;
-}
-
-/* The shadow has its own element, because cutting the paper's edge would cut its shadow too. */
-.shadow {
-  filter: drop-shadow(0 0.375rem 0.5rem rgb(35 31 51 / 0.28));
-  margin: -0.875rem 1.25rem 0;
-  position: relative;
+.slot {
+  background: linear-gradient(#0f130c, #2a3024);
+  border-radius: 0.4375rem;
+  box-shadow: 0 1px 0 var(--shine);
+  height: 0.875rem;
 }
 
 .paper {
-  --tooth: 0.75rem;
-  background:
-    linear-gradient(rgb(35 31 51 / 0.3), transparent 1.25rem),
-    linear-gradient(90deg, rgb(35 31 51 / 0.06), transparent 8% 92%, rgb(35 31 51 / 0.06)),
-    var(--paper);
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom center /
-      calc(2 * var(--tooth)) var(--tooth) repeat-x;
-  padding: 1.75rem 1.125rem 2rem;
+  --tooth: 0.375rem;
+  background: linear-gradient(rgb(31 40 26 / 0.25), transparent 0.75rem) var(--paper);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(31 40 26 / 0.5);
+  margin: -0.4375rem 0.875rem var(--tooth);
+  padding: 1.75rem 1.125rem 0.625rem;
+  position: relative;
+}
+
+/* Where it's torn off */
+.paper::after {
+  background: conic-gradient(from -46deg at bottom, transparent, var(--paper) 1deg 91deg, transparent 92deg)
+    50% 0 / calc(2 * var(--tooth)) 100%;
+  content: "";
+  height: var(--tooth);
+  inset: calc(100% - 0.5px) 0 auto;
+  position: absolute;
 }
 
 .receipt :focus-visible {
@@ -973,7 +896,7 @@ fieldset .price {
 
 .receipt h3 {
   font-family: var(--serif);
-  font-size: 2.25rem;
+  font-size: 2.125rem;
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.1;
@@ -988,38 +911,40 @@ fieldset .price {
 }
 
 .receipt button {
-  border: 1.5px solid var(--print);
-  border-radius: 0.375rem;
-  min-height: 2.75rem;
+  border-radius: 0.1875rem;
   min-width: 2.75rem;
   padding: 0.125rem 0.75rem 0;
 }
 
-.receipt button.main {
+.receipt button.main,
+.stops [aria-pressed="true"] {
   background: var(--print);
+  border-color: var(--print);
   color: var(--paper);
 }
 
 /* Writing the list, on ruled paper */
 .note {
-  border-top: 2px dashed var(--faded);
+  border-top: 1px dashed var(--faded);
   display: grid;
   gap: 0.75rem;
   padding: 1rem 0 0.5rem;
 }
 
 .receipt textarea {
-  background:
-    repeating-linear-gradient(transparent 0 calc(2rem - 1px), #b9cdea 0 2rem) 0 0.5rem local,
-    #fff;
-  border: 1.5px solid var(--print);
-  border-radius: 0.375rem;
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #cdd6df 0 2rem) 0 0.5rem local #fff;
+  border-color: var(--faded);
+  border-radius: 0.1875rem;
+  box-shadow: none;
   font-size: 1.0625rem;
   line-height: 2rem;
   min-height: 17rem;
-  padding: 0.5rem 0.75rem;
   resize: vertical;
   width: 100%;
+}
+
+.receipt ::placeholder {
+  color: var(--faded);
 }
 
 .note h3 {
@@ -1038,14 +963,9 @@ fieldset .price {
   display: flex;
 }
 
-.receipt button.quiet {
-  border-color: transparent;
-}
-
 .verdict {
-  border-bottom: 5px double var(--print);
-  border-top: 5px double var(--print);
-  padding: 1rem 0 0.875rem;
+  border-block: 3px double var(--print);
+  padding: 1rem 0;
   text-align: center;
 }
 
@@ -1062,9 +982,9 @@ fieldset .price {
 }
 
 .verdict .mark {
-  background: linear-gradient(100deg, transparent 1%, var(--marker) 3% 97%, transparent 99%);
+  background: var(--marker);
   display: inline-block;
-  padding: 0.375rem 0.75rem 0.25rem;
+  padding: 0.3125rem 0.75rem 0.125rem;
 }
 
 /* More than one store */
@@ -1074,7 +994,7 @@ fieldset .price {
 
 .marks .mark {
   margin-bottom: 0.375rem;
-  padding: 0.25rem 0.5rem 0.125rem;
+  padding: 0.25rem 0.5rem 0.0625rem;
 }
 
 .verdict small {
@@ -1083,28 +1003,30 @@ fieldset .price {
   white-space: pre-line;
 }
 
+/* How many stores to go to: one button with three parts */
 .stops {
+  border: 1px solid var(--print);
+  border-radius: 0.1875rem;
   display: grid;
-  gap: 0.375rem;
   grid-template-columns: repeat(3, 1fr);
   margin-top: 0.875rem;
 }
 
 .receipt .stops button {
+  border: 0;
+  border-radius: 0;
   display: grid;
   line-height: 1.25;
-  min-height: 3.25rem;
-  padding: 0.375rem 0 0.25rem;
+  min-height: 3.125rem;
+  padding: 0.375rem 0 0.1875rem;
 }
 
-.stops [aria-pressed="true"] {
-  background: var(--print);
-  color: var(--paper);
+.receipt .stops button + button {
+  border-left: 1px solid var(--print);
 }
 
 .stops :disabled {
-  border-color: #a49dab;
-  color: #6f6877;
+  color: #6f6e66;
   cursor: default;
 }
 
@@ -1117,7 +1039,7 @@ fieldset .price {
   display: flex;
   font-size: 1rem;
   justify-content: space-between;
-  padding: 1rem 0 0.25rem;
+  padding: 1rem 0 0.375rem;
 }
 
 .receipt h4 small {
@@ -1125,24 +1047,34 @@ fieldset .price {
   font-weight: 400;
 }
 
-/* The more it costs, the longer the highlight. */
+/* The more it costs, the longer the bar. */
 .receipt .each button {
-  background: linear-gradient(100deg, transparent 0.5%, var(--marker) 1.5% 98.5%, transparent 99.5%)
-    0 50% / calc(var(--share) * (100% - 5rem) / 100) 1.625rem no-repeat;
-  align-items: center;
   border: 0;
   border-radius: 0;
-  display: flex;
-  gap: 0.5rem;
-  justify-content: space-between;
-  min-height: 2.375rem;
-  padding: 0.125rem 0 0 0.5rem;
+  display: grid;
+  gap: 0.125rem 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 -0.5rem;
+  padding: 0.3125rem 0.5rem 0.5rem;
   text-align: left;
-  width: 100%;
+  width: calc(100% + 1rem);
+}
+
+.each button::after {
+  background: var(--bar);
+  content: "";
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  width: calc(var(--share) * 1%);
 }
 
 .each [aria-pressed="true"] {
   font-weight: 700;
+}
+
+.each [aria-pressed="true"]::after {
+  height: 0.5rem;
+  margin-bottom: -0.25rem;
 }
 
 .each small {
@@ -1150,11 +1082,11 @@ fieldset .price {
 }
 
 .lines {
-  border-top: 2px dashed var(--faded);
+  border-top: 1px dashed var(--faded);
 }
 
 .lines > li {
-  border-bottom: 1px dashed var(--faded);
+  border-bottom: 1px dashed #b9b7ab;
 }
 
 .receipt .line {
@@ -1163,26 +1095,28 @@ fieldset .price {
   display: grid;
   gap: 0 0.5rem;
   grid-template-columns: minmax(0, 1fr) auto;
-  padding: 0.5rem 0 0.375rem 1.125rem;
+  margin: 0 -0.5rem;
+  padding: 0.5rem 0.5rem 0.375rem 1.5rem;
   position: relative;
   text-align: left;
-  width: 100%;
+  width: calc(100% + 1rem);
 }
 
 .line::before {
-  background: var(--print);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border: solid var(--print);
+  border-width: 1.5px 1.5px 0 0;
   content: "";
-  height: 0.5625rem;
-  left: 0.125rem;
+  height: 0.4375rem;
+  left: 0.5rem;
   position: absolute;
-  top: 0.8125rem;
+  top: 0.875rem;
+  transform: rotate(45deg);
   transition: transform 0.15s;
-  width: 0.5rem;
+  width: 0.4375rem;
 }
 
 .open .line::before {
-  transform: rotate(90deg);
+  transform: rotate(135deg);
 }
 
 .line b {
@@ -1204,42 +1138,44 @@ fieldset .price {
 }
 
 .less {
-  background: linear-gradient(100deg, transparent 1%, var(--marker) 3% 97%, transparent 99%);
+  background: var(--marker);
   display: block;
-  padding: 0 0.375rem;
+  margin: 0.125rem 0 0.1875rem;
+  padding: 0.125rem 0.375rem 0;
   width: fit-content;
 }
 
 .lines .at {
-  background: linear-gradient(
-    100deg,
-    transparent 0.5%,
-    var(--marker, #e4dff0) 1.5% 98.5%,
-    transparent 99.5%
-  );
+  background: var(--marker, #e6e4d9);
   border: 0;
   display: flex;
   font-size: 1.0625rem;
   font-weight: 700;
   justify-content: space-between;
   margin-top: 0.75rem;
-  padding: 0.375rem 0.5rem 0.25rem;
+  padding: 0.375rem 0.5rem 0.1875rem;
 }
 
 .details {
-  padding: 0 0 0.875rem 1.125rem;
+  padding: 0 0 0.875rem 1rem;
 }
 
 .edit {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.375rem;
+}
+
+.receipt .edit button {
+  padding: 0.125rem 0.5rem 0;
 }
 
 .count {
   align-items: center;
-  border: 1.5px solid var(--print);
-  border-radius: 0.375rem;
+  border: 1px solid var(--print);
+  border-radius: 0.1875rem;
   display: flex;
+  flex: none;
   margin-right: auto;
 }
 
@@ -1254,7 +1190,7 @@ fieldset .price {
 }
 
 .count button:disabled {
-  color: #a49dab;
+  color: #a3a197;
   cursor: default;
 }
 
@@ -1282,9 +1218,9 @@ fieldset .price {
 }
 
 .details .cheapest .price {
-  background: linear-gradient(100deg, transparent 2%, var(--marker) 6% 95%, transparent 99%);
+  background: var(--marker);
   margin: 0 -0.375rem;
-  padding: 0 0.375rem;
+  padding: 0.0625rem 0.375rem 0;
 }
 
 .total {
@@ -1308,7 +1244,7 @@ fieldset .price {
 
 @media (hover: hover) {
   .receipt button:not(.main, .barcode, [aria-pressed="true"]):hover:enabled {
-    background-color: rgb(35 31 51 / 0.08);
+    background-color: rgb(31 40 26 / 0.07);
   }
 }
 
@@ -1322,7 +1258,7 @@ fieldset .price {
 
 .receipt .actions button {
   font-size: 0.875rem;
-  padding: 0.125rem 0.5rem 0;
+  padding: 0.125rem 0.625rem 0;
 }
 
 /* The codes at the bottom. The barcode is real, and says something about the basket. */
@@ -1367,8 +1303,8 @@ figure {
 
 .barcode.scanning::after {
   animation: scan 0.45s ease-in-out 2 alternate;
-  background: #ff2d2d;
-  box-shadow: 0 0 0.5rem 0.125rem rgb(255 45 45 / 0.7);
+  background: #e0241b;
+  box-shadow: 0 0 0.375rem 0.0625rem rgb(224 36 27 / 0.6);
   content: "";
   height: 2px;
   inset: 0.375rem 0 auto;
@@ -1394,13 +1330,8 @@ footer {
 }
 
 footer a {
-  color: inherit;
-}
-
-@container (max-width: 43.99rem) {
-  .tag small span {
-    display: none;
-  }
+  color: var(--act);
+  text-underline-offset: 0.2em;
 }
 
 @container (min-width: 34rem) {
@@ -1408,12 +1339,21 @@ footer a {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .shelf li:nth-child(n + 17) {
-    display: list-item;
-  }
-
   .stores ul {
-    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Where the labels are narrowest */
+@container (max-width: 20rem) or ((min-width: 34rem) and (max-width: 42rem)) {
+  .shelf b {
+    font-size: 0.8125rem;
+  }
+}
+
+@container (min-width: 42rem) {
+  .stores ul {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   }
 }
 
@@ -1424,25 +1364,31 @@ footer a {
   }
 
   .rows {
+    background: none;
+    box-shadow: none;
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
+  }
+
+  .rows li + li {
+    border: 0;
   }
 
   .rows button {
-    border-radius: 1.25rem;
-    overflow: clip;
+    background: var(--card);
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px rgb(31 40 26 / 0.3);
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .rows li:last-child .cell:nth-child(n) {
-    border-radius: 0;
+    overflow: clip;
   }
 
   .cell {
+    border: 0;
+    border-top: 1px solid var(--hair);
     gap: 0 0.75rem;
     grid-template-columns: minmax(0, 1fr) auto;
     order: var(--place);
-    padding: 0.625rem 1rem;
+    padding: 0.625rem 0.875rem;
   }
 
   .cell .at {
@@ -1458,15 +1404,12 @@ footer a {
     text-align: right;
   }
 
-  .cell .price small {
-    display: block;
-  }
-
   .cell.none {
     display: none;
   }
 
   .cell.best {
+    background: var(--back);
     border-top: 0;
   }
 
@@ -1483,17 +1426,21 @@ footer a {
 }
 
 @media (max-width: 47.99rem) {
-  .awning {
-    --wide: 2.25rem;
-    height: 3.25rem;
+  header {
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem 1.125rem;
+  }
+
+  header::before {
+    inset: 0.375rem;
+  }
+
+  header p {
+    font-size: 0.9375rem;
   }
 
   .page {
-    padding-top: 0.875rem;
-  }
-
-  header {
-    margin-bottom: 1rem;
+    padding-top: 1.125rem;
   }
 
   .mine .title {
@@ -1501,7 +1448,7 @@ footer a {
   }
 
   .mine .title button {
-    padding: 0 0.6875rem;
+    padding: 0 0.75rem;
   }
 
   /* The search box says it well enough, so this is only for screen readers. */
@@ -1514,42 +1461,46 @@ footer a {
     width: 1px;
   }
 
+  .paper {
+    margin-inline: 0.5rem;
+  }
+
   .bar {
     align-items: center;
-    background: var(--back, var(--field));
-    border-radius: 1.25rem;
-    bottom: 0.75rem;
-    box-shadow: 0 0.25rem 1.25rem rgb(35 31 51 / 0.4);
-    color: var(--name, var(--ink));
+    background: var(--wood);
+    border-radius: 0.5rem;
+    bottom: 0.625rem;
+    box-shadow:
+      inset 0 0 0 1px rgb(246 242 228 / 0.3),
+      0 0.25rem 1rem rgb(15 21 12 / 0.45);
+    color: var(--on-wood);
     display: flex;
     gap: 0.75rem;
-    line-height: 1.2;
-    padding: 0.5rem;
+    line-height: 1.25;
+    padding: 0.5rem 0.5rem 0.5rem 0.9375rem;
     position: sticky;
     z-index: 2;
   }
 
   .bar p {
+    color: inherit;
     flex: 1;
-  }
-
-  .bar p:first-child {
-    padding-left: 0.625rem;
   }
 
   .bar strong {
     display: block;
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
   }
 
-  .bar .bag {
-    flex: none;
-    margin: -1.25rem 0 0 0.25rem;
-    width: 2.75rem;
+  .bar button {
+    background: var(--on-wood);
+    border: 0;
+    color: #1f281a;
+    font-weight: 600;
   }
 
   .toast {
-    bottom: 6rem;
+    bottom: 5.5rem;
   }
 }
 
@@ -1569,7 +1520,15 @@ footer a {
 
 @media (min-width: 64rem) {
   main {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+/* Keep the shelf beside a long list. */
+@media (min-width: 64rem) and (min-height: 45rem) {
+  .page:not(.searching) .find {
+    position: sticky;
+    top: 1.5rem;
   }
 }
 
@@ -1579,7 +1538,6 @@ footer a {
     animation: none;
   }
 
-  .art svg,
   .line::before {
     transition: none;
   }

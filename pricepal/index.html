@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans, H Mart and more." />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ddd5f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1d241d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#3e5030" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#344429" media="(prefers-color-scheme: dark)" />
     <title>PricePal: find the cheapest store for your shopping list</title>
     <script>
       // Start downloading the prices now, without waiting for the app that reads them.
@@ -28,8 +28,8 @@
         }),
       );
     </script>
-    <link rel="icon" href="./icon-85af6754f33efc58.svg" integrity="sha384-qH81WchlKJjliaqSuWRIvWjUzR9MFB7TctwH9jTpPI1jsl8I1aCJyNI08F+mN+Sl"/>
-    <link rel="stylesheet" href="./style-b3c268d5d81bd595.css" integrity="sha384-7JLY4j2r9TbPxhMbOCaB0F+CvPzsNXynPe9Ipol3DR39G7KFeyeT2sFvQEIqfhYU"/>
+    <link rel="icon" href="./icon-3f0b202b5532a1a6.svg" integrity="sha384-YvyCDOxJiuuyhhG/8XCOGWUSaOf63T3JdW3hcGX8b6o5/i7R1c4QF53n88KfqONQ"/>
+    <link rel="stylesheet" href="./style-3a9c81b6a9ce0055.css" integrity="sha384-Dloh59t6OIL64EIKTB15s3mcAFChDY34MemUJRBDIfGUNLUQkj5UXpYDj1dVhNqH"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
@@ -37,14 +37,14 @@
     <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     
 <script type="module">
-import init, * as bindings from './pricepal-web-a8ca6ec03fd8ae99.js';
+import init, * as bindings from './pricepal-web-9f9d57c96e074e5e.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-3fdab596167d0c89_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-84a543ed7a29946a_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -55,17 +55,29 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-a8ca6ec03fd8ae99.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-3fdab596167d0c89_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-9f9d57c96e074e5e.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-84a543ed7a29946a_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
   <body>
-    <div class="canopy" aria-hidden="true"><div class="awning"></div></div>
+    <header>
+      <h1>PricePal</h1>
+      <p>Find the cheapest store for your groceries.</p>
+    </header>
+    <!-- Something to look at, and to type in, until the app replaces it. -->
     <div class="page" id="loading">
-      <header>
-        <h1>PricePal</h1>
-        <p>Find the cheapest store for your groceries.</p>
-      </header>
-      <noscript>PricePal needs JavaScript and WebAssembly to run.</noscript>
-      <p class="status" role="status">Getting today's prices…</p>
-      <div class="empty shelf" aria-hidden="true"></div>
+      <main>
+        <section class="find">
+          <h2>Add groceries</h2>
+          <form role="search">
+            <input type="search" aria-label="Search" placeholder="Search" autocomplete="off" />
+          </form>
+          <noscript>PricePal needs JavaScript and WebAssembly to run.</noscript>
+          <p role="status">Getting today's prices…</p>
+          <ul class="shelf" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+          </ul>
+        </section>
+      </main>
     </div>
   </body>
 </html>
