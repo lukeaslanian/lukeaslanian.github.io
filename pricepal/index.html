@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans and H Mart in the DC area." />
+    <meta name="description" content="Compare your shopping list at Trader Joe's, Whole Foods, Lidl, Wegmans, Streets Market and H Mart in the DC area." />
     <meta name="theme-color" content="#fbf9f1" />
     <title>PricePal: find the cheapest store for your shopping list</title>
     <script>
@@ -52,7 +52,7 @@
       );
     </script>
     <link rel="icon" href="./icon-3f0b202b5532a1a6.svg" integrity="sha384-YvyCDOxJiuuyhhG/8XCOGWUSaOf63T3JdW3hcGX8b6o5/i7R1c4QF53n88KfqONQ"/>
-    <link rel="stylesheet" href="./style-c156975c3b1a713e.css" integrity="sha384-GQwzzC8CyALDZELwuU2hlFxB31ZG0/Xv/c4v4I4hy1tP/scWMfNWO79Ld4jHxo7U"/>
+    <link rel="stylesheet" href="./style-229b53c23836a555.css" integrity="sha384-gkLToBLOFs7U92xyiHjqjPYlz1sQizxFNa0B4rNSy6qjyNLVIpldGbaxBWQX/Wh3"/>
     
     
     <link rel="apple-touch-icon" href="touch-icon.png" />
@@ -60,14 +60,14 @@
     <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     
 <script type="module">
-import init, * as bindings from './pricepal-web-0f6fb3851f26cdb5.js';
+import init, * as bindings from './pricepal-web-a108c2a8a278eb59.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './pricepal-web-4259f267b87d8c81_bg.wasm' });
+    wasm = await init({ module_or_path: './pricepal-web-34a6ba2dce9e3428_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -78,7 +78,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-  <link rel="modulepreload" href="./pricepal-web-0f6fb3851f26cdb5.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-4259f267b87d8c81_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./pricepal-web-a108c2a8a278eb59.js" crossorigin="anonymous"><link rel="preload" href="./pricepal-web-34a6ba2dce9e3428_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
   <body>
     <header>
       <h1>PricePal</h1>

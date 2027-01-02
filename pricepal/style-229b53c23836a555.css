@@ -1,0 +1,1653 @@
+/* The licenses for these fonts are beside them in the fonts folder. */
+@font-face {
+  font-display: swap;
+  font-family: "Fraunces";
+  font-weight: 100 900;
+  src: url("fonts/fraunces.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Libre Franklin";
+  font-weight: 100 900;
+  src: url("fonts/libre-franklin.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Courier Prime";
+  font-weight: 700;
+  src: url("fonts/courier-prime-bold.woff2") format("woff2");
+}
+
+/* The three themes are the ones on lukeaslanian.com, which index.html chooses between. Each is also
+   set on the button that chooses it, to show its colors there. */
+:root,
+[data-theme="matcha"] {
+  --ground: #bec9b7;
+  --ink: #1f281a;
+  --quiet: #434d3b;
+  --title: #2f4419;
+  /* Only for what can be pressed */
+  --act: #3a2b80;
+  --on-act: #fbf9f1;
+  --card: #fbf9f1;
+  --hair: rgb(var(--shade) / 0.18);
+  --shine: rgb(255 255 255 / 0.35);
+  /* Shadows, as red, green and blue */
+  --shade: 31 40 26;
+  /* Painted wood, for the boards, the shelves and the bar on phones */
+  --wood: #2f4320;
+  --wood-dark: #1f2f14;
+  --on-wood: #f6f2e4;
+  --tj: #edcfc7;
+  --tj-ink: #74261d;
+  --wf: #cddcb8;
+  --wf-ink: #2c471b;
+  --ld: #c6d7e6;
+  --ld-ink: #1b4066;
+  --wg: #ebdcab;
+  --wg-ink: #564204;
+  --ht: #bfdad3;
+  --ht-ink: #124a44;
+  --sm: #e6cce0;
+  --sm-ink: #5e2556;
+  --hm: #eeceaf;
+  --hm-ink: #6e340c;
+  /* The receipt is paper, so it keeps its colors in every theme. */
+  --paper: #fdfbf4;
+  --print: #26261f;
+  --faded: #62615a;
+  --sign: #fbf9f1;
+  /* On the theme's button */
+  --star: #57793d;
+}
+
+/* Matcha the other way around: violet, with green for what can be pressed */
+[data-theme="lavender"] {
+  --ground: #d8cff0;
+  --ink: #231f33;
+  --quiet: #4a4463;
+  --title: #352a70;
+  --act: #284d14;
+  --shine: rgb(255 255 255 / 0.45);
+  --shade: 35 31 51;
+  --wood: #3c2f69;
+  --wood-dark: #271d49;
+  --star: #7a63c9;
+}
+
+[data-theme="dark"] {
+  --ground: #1d241d;
+  --ink: #e6ebde;
+  --quiet: #adb7a4;
+  --title: #c9dea6;
+  --act: #d6caf8;
+  --on-act: #231f33;
+  --card: #2f392f;
+  --hair: rgb(230 235 222 / 0.16);
+  --shine: rgb(255 255 255 / 0.1);
+  --shade: 0 0 0;
+  --wood: #253619;
+  --wood-dark: #0e150a;
+  --tj: #55312d;
+  --tj-ink: #f4c3ba;
+  --wf: #34492b;
+  --wf-ink: #cfe3b4;
+  --ld: #2a4159;
+  --ld-ink: #c0d9f0;
+  --wg: #4b3f1c;
+  --wg-ink: #edda98;
+  --ht: #234640;
+  --ht-ink: #b5dfd5;
+  --sm: #4d2f48;
+  --sm-ink: #eec4e5;
+  --hm: #553721;
+  --hm-ink: #f3c9a3;
+  --paper: #e9e4d6;
+  --sign: #131813;
+  --star: #26261f;
+}
+
+:root {
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --serif: "Fraunces", Georgia, serif;
+}
+
+/* Each store's colors: its sign and labels, and its highlights and bars on the receipt */
+.tj {
+  --back: var(--tj);
+  --name: var(--tj-ink);
+  --marker: #f0cfc7;
+  --bar: #b75b50;
+}
+
+.wf {
+  --back: var(--wf);
+  --name: var(--wf-ink);
+  --marker: #cfe0b9;
+  --bar: #6b9254;
+}
+
+.ld {
+  --back: var(--ld);
+  --name: var(--ld-ink);
+  --marker: #c8daea;
+  --bar: #5483b1;
+}
+
+.wg {
+  --back: var(--wg);
+  --name: var(--wg-ink);
+  --marker: #eedfa9;
+  --bar: #b8953a;
+}
+
+.ht {
+  --back: var(--ht);
+  --name: var(--ht-ink);
+  --marker: #c0dfd7;
+  --bar: #459184;
+}
+
+.sm {
+  --back: var(--sm);
+  --name: var(--sm-ink);
+  --marker: #ecd2e7;
+  --bar: #a8609a;
+}
+
+.hm {
+  --back: var(--hm);
+  --name: var(--hm-ink);
+  --marker: #f2d1b1;
+  --bar: #c77f45;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.45 "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  background: none;
+  border: 1px solid;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background-color: color-mix(in srgb, currentcolor 9%, transparent);
+  }
+}
+
+button.main,
+.row button[aria-pressed="true"],
+.title button[aria-pressed="true"] {
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--on-act);
+  font-weight: 600;
+}
+
+button.quiet {
+  border-color: transparent;
+}
+
+input:not([type="checkbox"], [type="radio"]),
+textarea {
+  appearance: none;
+  background: var(--card);
+  border: 1px solid var(--quiet);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 1px 3px rgb(var(--shade) / 0.18);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+[type="checkbox"],
+[type="radio"] {
+  accent-color: var(--name);
+  cursor: pointer;
+  flex: none;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--act);
+  outline-offset: 2px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+}
+
+h2 {
+  color: var(--title);
+  font-size: 1.625rem;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+em {
+  color: var(--name);
+  display: block;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.row input {
+  flex: 1 8rem;
+}
+
+.title {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.title h2 {
+  margin-right: auto;
+}
+
+.mine .title {
+  flex-wrap: wrap;
+}
+
+.mine h2 {
+  white-space: nowrap;
+}
+
+/* The sign at the top: the DC flag, with its stars for choosing a theme and its bars as boards */
+header {
+  align-items: center;
+  background: var(--sign);
+  border-bottom: 1px solid var(--hair);
+  box-shadow: 0 0.25rem 0.75rem rgb(var(--shade) / 0.25);
+  color: var(--title);
+  display: grid;
+  gap: 0.5rem 1rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.8125rem max(var(--gutter), (100% - 85rem) / 2) 0.9375rem;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+/* Only for screen readers. The boards show what this says. */
+.unseen {
+  clip-path: inset(50%);
+  height: 1px;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.themes {
+  display: flex;
+  gap: 0.375rem;
+  justify-self: center;
+}
+
+.themes button {
+  --paint: var(--star);
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  place-items: center;
+  position: relative;
+  width: 2rem;
+}
+
+.themes button::before {
+  background: var(--paint);
+  clip-path: polygon(
+    50% 2.4%,
+    61.8% 38.7%,
+    100% 38.7%,
+    69.1% 61.2%,
+    80.9% 97.6%,
+    50% 75.1%,
+    19.1% 97.6%,
+    30.9% 61.2%,
+    0 38.7%,
+    38.2% 38.7%
+  );
+  content: "";
+  height: 1.375rem;
+  width: 1.375rem;
+}
+
+[data-theme="dark"] .themes button {
+  --paint: color-mix(in srgb, var(--star), #fff 45%);
+}
+
+/* A ring around the one in use */
+.themes [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--paint);
+}
+
+/* Easier to tap than it looks */
+.themes button::after {
+  content: "";
+  inset: -0.5rem -0.1875rem;
+  position: absolute;
+}
+
+/* Two rows of flaps, like the boards in old train stations. sign.js draws them over these bars. */
+.board {
+  background: linear-gradient(
+    var(--wood) 1.8125rem,
+    transparent 0 2.1875rem,
+    var(--wood) 0 4rem,
+    transparent 0
+  );
+  color: var(--on-wood);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  grid-column: 1 / -1;
+  height: 4.1875rem;
+  margin-bottom: -0.1875rem; /* Its shadow */
+  width: 100%;
+}
+
+.page {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1.5rem var(--gutter);
+}
+
+main {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.find,
+.mine {
+  align-content: start;
+  display: grid;
+  gap: 1rem;
+}
+
+.find {
+  container-type: inline-size;
+}
+
+.find > h2 {
+  align-items: center;
+  display: flex;
+  min-height: 2.75rem;
+}
+
+.browse {
+  display: grid;
+  gap: 1rem;
+}
+
+.find > p,
+.browse > p {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.find p {
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+form[role="search"] {
+  position: relative;
+}
+
+form[role="search"] input {
+  font-size: 1.25rem;
+  padding: 0.8125rem 1rem;
+  width: 100%;
+}
+
+::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  bottom: 0;
+  font-weight: 600;
+  height: 2.75rem;
+  margin: auto 0;
+  position: absolute;
+  right: 0.375rem;
+  top: 0;
+}
+
+/* The shelf's edge: paper price labels, held in rails */
+.shelf {
+  --row: 6.5rem;
+  --lip: 0.4375rem;
+  background: var(--wood);
+  border-radius: 0.375rem;
+  box-shadow:
+    0 1px 0 var(--shine),
+    0 0.5rem 1rem -0.5rem rgb(var(--shade) / 0.6);
+  display: grid;
+  grid-auto-rows: var(--row);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: clip;
+  padding: 0 0.25rem;
+}
+
+.shelf li {
+  display: grid;
+  padding: 0.375rem 0.125rem var(--lip);
+  position: relative;
+}
+
+/* The lip that keeps the labels in */
+.shelf li::after {
+  background: linear-gradient(color-mix(in srgb, var(--wood), #fff 25%), var(--wood) 45%, var(--wood-dark));
+  bottom: 0;
+  content: "";
+  height: var(--lip);
+  inset-inline: 0;
+  position: absolute;
+}
+
+.shelf li:empty::before,
+.shelf button {
+  background: var(--card);
+  border: 0;
+  border-radius: 0.125rem 0.125rem 0 0;
+}
+
+/* Blank labels, until the prices arrive */
+.shelf li:empty::before {
+  content: "";
+}
+
+.shelf button {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: clip;
+  padding: 0;
+  position: relative;
+  text-align: left;
+}
+
+.shelf b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 0.4375rem 1.375rem 0 0.5rem;
+}
+
+.shelf strong {
+  align-self: end;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  padding: 0 0.5rem 0.25rem;
+  white-space: nowrap;
+}
+
+.shelf sup {
+  font-size: 0.5625em;
+  line-height: 0;
+  margin-left: 0.0625em;
+  vertical-align: 0.6em;
+}
+
+/* Only for screen readers, and for copying */
+.point {
+  font-size: 0;
+}
+
+.shelf strong small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.shelf .at {
+  background: var(--back, transparent);
+  color: var(--name, var(--quiet));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.25rem 0.5rem 0.3125rem;
+  white-space: nowrap;
+}
+
+/* What's on the list already */
+.shelf button::after {
+  color: var(--act);
+  content: "+";
+  display: grid;
+  font-size: 1.125rem;
+  height: 1.25rem;
+  line-height: 1;
+  place-items: center;
+  position: absolute;
+  right: 0.1875rem;
+  top: 0.1875rem;
+  width: 1.25rem;
+}
+
+.shelf [aria-pressed="true"]::before {
+  border: 2px solid var(--act);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.shelf [aria-pressed="true"]::after {
+  background: var(--act);
+  border-radius: 0.1875rem;
+  color: var(--on-act);
+  content: "✓";
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .shelf button:hover {
+    background: color-mix(in srgb, var(--card), var(--act) 8%);
+  }
+}
+
+.shelf button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The stores, as enamel signs with a line around the edge */
+.stores {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.stores ul {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.75rem;
+}
+
+.stores li {
+  background: var(--back);
+  border-radius: 0.25rem;
+  box-shadow:
+    inset 0 0 0 0.1875rem var(--back),
+    inset 0 0 0 calc(0.1875rem + 1px) color-mix(in srgb, var(--name), transparent 55%),
+    0 1px 2px rgb(var(--shade) / 0.35);
+  color: var(--name);
+  padding: 0.25rem;
+}
+
+.stores label {
+  align-items: start;
+  cursor: pointer;
+  display: grid;
+  gap: 0 0.5rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0.5rem 0.375rem 0.4375rem;
+}
+
+.stores b {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stores small {
+  font-size: 0.8125rem;
+  grid-column: 2;
+  line-height: 1.3;
+}
+
+.stores .prime {
+  align-items: center;
+  border-top: 1px solid color-mix(in srgb, var(--name), transparent 65%);
+  font-size: 0.875rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.375rem 0;
+}
+
+.stores .off {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--quiet);
+  color: var(--quiet);
+}
+
+/* Search results: a column for each store, and a row for each thing */
+.results {
+  --columns: repeat(var(--stores), minmax(0, 1fr)) 4.75rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.heads,
+.rows button {
+  display: grid;
+  grid-template-columns: var(--columns);
+}
+
+.heads {
+  background: var(--card);
+  border-radius: 0.375rem 0.375rem 0 0;
+  gap: 0 1px;
+  margin-bottom: -1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.heads b {
+  background: var(--back);
+  color: var(--name);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 0.75rem 0.75rem 0.625rem;
+}
+
+.heads b:first-child {
+  border-top-left-radius: 0.375rem;
+}
+
+.rows {
+  background: var(--card);
+  border-radius: 0 0 0.375rem 0.375rem;
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.3);
+}
+
+.rows li + li {
+  border-top: 1px solid var(--hair);
+}
+
+.rows button {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.cell {
+  align-content: start;
+  border-right: 1px solid var(--hair);
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.6875rem 0.75rem;
+}
+
+.cell .at {
+  display: none;
+}
+
+.cell strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.cell small {
+  color: var(--quiet);
+}
+
+.price small {
+  display: block;
+  white-space: nowrap;
+}
+
+.cell .name {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.cell .name small {
+  display: block;
+}
+
+/* The lowest price in the row */
+.cell.best {
+  background: color-mix(in srgb, var(--card), var(--back) 55%);
+}
+
+.cell.best strong {
+  background: var(--name);
+  border-radius: 0.1875rem;
+  color: var(--card);
+  padding: 0 0.375rem;
+}
+
+.cell.best small {
+  color: inherit;
+}
+
+.add {
+  align-self: center;
+  background: var(--act);
+  border-radius: 0.375rem;
+  color: var(--on-act);
+  font-weight: 600;
+  justify-self: center;
+  padding: 0.375rem 0.75rem;
+  text-align: center;
+}
+
+.add span {
+  display: none;
+}
+
+@media (hover: hover) {
+  .rows button:hover {
+    background: color-mix(in srgb, var(--card), var(--act) 6%);
+  }
+}
+
+.rows button:focus-visible {
+  outline-offset: -3px;
+}
+
+.more {
+  justify-self: center;
+}
+
+/* Only phones need the answer kept in sight. */
+.bar {
+  display: none;
+}
+
+/* What just happened, over the bottom of the page for a moment */
+.toast {
+  align-items: center;
+  background: var(--print);
+  border-radius: 0.375rem;
+  bottom: 1rem;
+  box-shadow: 0 0.375rem 1.25rem rgb(0 0 0 / 0.35);
+  color: #fdfbf4;
+  display: flex;
+  gap: 0.5rem;
+  left: 50%;
+  max-width: calc(100vw - 2rem);
+  overflow-wrap: anywhere;
+  padding: 0.1875rem 0.25rem 0.1875rem 1rem;
+  pointer-events: none;
+  position: fixed;
+  transform: translateX(-50%);
+  visibility: hidden;
+  width: max-content;
+  z-index: 3;
+}
+
+.toast.showing {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.toast p {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+}
+
+.toast button {
+  border-color: transparent;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Swapping products */
+dialog {
+  background: var(--ground);
+  border: 0;
+  border-radius: 0.5rem;
+  color: inherit;
+  margin: auto;
+  max-height: 92dvh;
+  max-width: 44rem;
+  padding: 1.25rem;
+  width: calc(100% - 1.5rem);
+}
+
+dialog::backdrop {
+  background: rgb(var(--shade) / 0.65);
+}
+
+dialog .title {
+  background: var(--ground);
+  margin: -1.25rem 0 0;
+  padding: 1.25rem 0 0.875rem;
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+}
+
+.tabs {
+  display: grid;
+  gap: 0.375rem;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  margin: 1rem 0 0.375rem;
+}
+
+.tabs button {
+  background: var(--back);
+  border-color: transparent;
+  color: var(--name);
+  display: grid;
+  line-height: 1.25;
+  padding: 0.5rem 0.25rem;
+}
+
+.tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--name);
+}
+
+.tabs b {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.tabs span {
+  font-size: 0.875rem;
+}
+
+fieldset {
+  background: var(--card);
+  border: 0;
+  border-radius: 0.375rem;
+  overflow: clip;
+  padding: 0;
+}
+
+fieldset label {
+  align-items: start;
+  cursor: pointer;
+  display: grid;
+  gap: 0 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 0.625rem 0.875rem;
+}
+
+fieldset label + label {
+  border-top: 1px solid var(--hair);
+}
+
+fieldset label:has(:checked) {
+  background: var(--back);
+  color: var(--name);
+}
+
+fieldset input {
+  margin-top: 0.125rem;
+}
+
+fieldset .name {
+  line-height: 1.35;
+}
+
+fieldset .name small {
+  display: block;
+}
+
+fieldset .price {
+  display: grid;
+  text-align: right;
+}
+
+/* The receipt, coming out of a slot */
+.receipt {
+  color: var(--print);
+  font-family: "Courier Prime", "Courier New", monospace;
+  margin: 0 auto;
+  max-width: 31rem;
+  width: 100%;
+}
+
+.slot {
+  background: linear-gradient(rgb(0 0 0 / 0.6), transparent) var(--wood-dark);
+  border-radius: 0.4375rem;
+  box-shadow: 0 1px 0 var(--shine);
+  height: 0.875rem;
+}
+
+.paper {
+  --tooth: 0.375rem;
+  background: linear-gradient(rgb(var(--shade) / 0.25), transparent 0.75rem) var(--paper);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(var(--shade) / 0.5);
+  margin: -0.4375rem 0.875rem var(--tooth);
+  padding: 1.75rem 1.125rem 0.625rem;
+  position: relative;
+}
+
+/* Where it's torn off */
+.paper::after {
+  background: conic-gradient(from -46deg at bottom, transparent, var(--paper) 1deg 91deg, transparent 92deg)
+    50% 0 / calc(2 * var(--tooth)) 100%;
+  content: "";
+  height: var(--tooth);
+  inset: calc(100% - 0.5px) 0 auto;
+  position: absolute;
+}
+
+.receipt :focus-visible {
+  outline-color: var(--print);
+}
+
+.receipt h3 {
+  font-family: var(--serif);
+  font-size: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.date {
+  color: var(--faded);
+  font-size: 0.875rem;
+  padding: 0.25rem 0 0.875rem;
+  text-align: center;
+}
+
+.receipt button {
+  border-radius: 0.1875rem;
+  min-width: 2.75rem;
+  padding: 0.125rem 0.75rem 0;
+}
+
+.receipt button.main,
+.stops [aria-pressed="true"] {
+  background: var(--print);
+  border-color: var(--print);
+  color: var(--paper);
+}
+
+/* Writing the list, on ruled paper */
+.note {
+  border-top: 1px dashed var(--faded);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.receipt textarea {
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #cdd6df 0 2rem) 0 0.5rem local #fff;
+  border-color: var(--faded);
+  border-radius: 0.1875rem;
+  box-shadow: none;
+  font-size: 1.0625rem;
+  line-height: 2rem;
+  min-height: 17rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.receipt ::placeholder {
+  color: var(--faded);
+}
+
+.note h3 {
+  font: 700 1rem/1.4 "Courier Prime", monospace;
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.25rem;
+}
+
+.saved li {
+  display: flex;
+}
+
+.verdict {
+  border-block: 3px double var(--print);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.verdict strong {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0.375rem 0;
+  text-wrap: balance;
+}
+
+.verdict strong span {
+  display: block;
+}
+
+.verdict .mark {
+  background: var(--marker);
+  display: inline-block;
+  padding: 0.3125rem 0.75rem 0.125rem;
+}
+
+/* More than one store */
+.marks {
+  font-size: 1.25rem;
+}
+
+.marks .mark {
+  margin-bottom: 0.375rem;
+  padding: 0.25rem 0.5rem 0.0625rem;
+}
+
+.verdict small {
+  display: block;
+  font-size: 0.9375rem;
+  white-space: pre-line;
+}
+
+/* How many stores to go to: one button with three parts */
+.stops {
+  border: 1px solid var(--print);
+  border-radius: 0.1875rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.875rem;
+}
+
+.receipt .stops button {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  line-height: 1.25;
+  min-height: 3.125rem;
+  padding: 0.375rem 0 0.1875rem;
+}
+
+.receipt .stops button + button {
+  border-left: 1px solid var(--print);
+}
+
+.stops :disabled {
+  color: #6f6e66;
+  cursor: default;
+}
+
+.stops :disabled span {
+  font-size: 0.875rem;
+}
+
+.receipt h4 {
+  align-items: baseline;
+  display: flex;
+  font-size: 1rem;
+  justify-content: space-between;
+  padding: 1rem 0 0.375rem;
+}
+
+.receipt h4 small {
+  color: var(--faded);
+  font-weight: 400;
+}
+
+/* The more it costs, the longer the bar. */
+.receipt .each button {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  gap: 0.125rem 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 -0.5rem;
+  padding: 0.3125rem 0.5rem 0.5rem;
+  text-align: left;
+  width: calc(100% + 1rem);
+}
+
+.each button::after {
+  background: var(--bar);
+  content: "";
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  width: calc(var(--share) * 1%);
+}
+
+.each [aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.each [aria-pressed="true"]::after {
+  height: 0.5rem;
+  margin-bottom: -0.25rem;
+}
+
+.each small {
+  font-weight: 400;
+}
+
+.lines {
+  border-top: 1px dashed var(--faded);
+}
+
+.lines > li {
+  border-bottom: 1px dashed #b9b7ab;
+}
+
+.receipt .line {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  gap: 0 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 -0.5rem;
+  padding: 0.5rem 0.5rem 0.375rem 1.5rem;
+  position: relative;
+  text-align: left;
+  width: calc(100% + 1rem);
+}
+
+.line::before {
+  border: solid var(--print);
+  border-width: 1.5px 1.5px 0 0;
+  content: "";
+  height: 0.4375rem;
+  left: 0.5rem;
+  position: absolute;
+  top: 0.875rem;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+  width: 0.4375rem;
+}
+
+.open .line::before {
+  transform: rotate(135deg);
+}
+
+.line b {
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.line .price {
+  font-weight: 700;
+}
+
+.line small {
+  grid-column: 1 / -1;
+  line-height: 1.35;
+}
+
+.receipt em {
+  color: inherit;
+}
+
+.less {
+  background: var(--marker);
+  display: block;
+  margin: 0.125rem 0 0.1875rem;
+  padding: 0.125rem 0.375rem 0;
+  width: fit-content;
+}
+
+.lines .at {
+  background: var(--marker, #e6e4d9);
+  border: 0;
+  display: flex;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding: 0.375rem 0.5rem 0.1875rem;
+}
+
+.details {
+  padding: 0 0 0.875rem 1rem;
+}
+
+.edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.receipt .edit button {
+  padding: 0.125rem 0.5rem 0;
+}
+
+.count {
+  align-items: center;
+  border: 1px solid var(--print);
+  border-radius: 0.1875rem;
+  display: flex;
+  flex: none;
+  margin-right: auto;
+}
+
+.receipt .count button {
+  border: 0;
+  padding: 0.125rem 0 0;
+}
+
+.count span {
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.count button:disabled {
+  color: #a3a197;
+  cursor: default;
+}
+
+.details li {
+  display: grid;
+  font-size: 0.9375rem;
+  gap: 0 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  line-height: 1.3;
+  margin-top: 0.625rem;
+}
+
+.details li b {
+  font-weight: 400;
+}
+
+.details li small {
+  color: var(--faded);
+  grid-column: 1 / -1;
+}
+
+.details .cheapest b,
+.details .cheapest .price {
+  font-weight: 700;
+}
+
+.details .cheapest .price {
+  background: var(--marker);
+  margin: 0 -0.375rem;
+  padding: 0.0625rem 0.375rem 0;
+}
+
+.total {
+  display: flex;
+  font-size: 1.25rem;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  text-transform: uppercase;
+}
+
+.receipt li.printing {
+  animation: print 0.5s steps(8);
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100%);
+    margin-bottom: -3.5rem;
+  }
+}
+
+@media (hover: hover) {
+  .receipt button:not(.main, .barcode, [aria-pressed="true"]):hover:enabled {
+    background-color: rgb(var(--shade) / 0.07);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.receipt .actions button {
+  font-size: 0.875rem;
+  padding: 0.125rem 0.625rem 0;
+}
+
+/* The codes at the bottom. The barcode is real, and says something about the basket. */
+.codes {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.note + .codes {
+  margin-top: 0.5rem;
+}
+
+figure {
+  display: grid;
+  font-size: 0.875rem;
+  gap: 0.25rem;
+  justify-items: center;
+}
+
+.codes svg {
+  display: block;
+  fill: var(--print);
+  max-width: 100%;
+  shape-rendering: crispEdges;
+}
+
+.receipt .barcode {
+  border: 0;
+  margin: 0 -0.625rem;
+  max-width: calc(100% + 1.25rem);
+  overflow: hidden;
+  padding: 0.375rem 0.625rem;
+  position: relative;
+}
+
+.barcode svg {
+  height: 3.25rem;
+}
+
+.barcode.scanning::after {
+  animation: scan 0.45s ease-in-out 2 alternate;
+  background: #e0241b;
+  box-shadow: 0 0 0.375rem 0.0625rem rgb(224 36 27 / 0.6);
+  content: "";
+  height: 2px;
+  inset: 0.375rem 0 auto;
+  position: absolute;
+}
+
+@keyframes scan {
+  to {
+    transform: translateY(3.25rem);
+  }
+}
+
+.secret {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  min-height: 1.5rem;
+}
+
+footer {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  padding: 2rem 0 0.75rem;
+}
+
+footer a {
+  color: var(--act);
+  text-underline-offset: 0.2em;
+}
+
+@container (min-width: 34rem) {
+  .shelf {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .stores ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Where the labels are narrowest */
+@container (max-width: 20rem) or ((min-width: 34rem) and (max-width: 42rem)) {
+  .shelf b {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Where there's no room for a column for each store, each row is a card instead. */
+@container (max-width: 40rem) {
+  .heads {
+    display: none;
+  }
+
+  .rows {
+    background: none;
+    box-shadow: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .rows li + li {
+    border: 0;
+  }
+
+  .rows button {
+    background: var(--card);
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px rgb(var(--shade) / 0.3);
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+  }
+
+  .cell {
+    border: 0;
+    border-top: 1px solid var(--hair);
+    gap: 0 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    order: var(--place);
+    padding: 0.625rem 0.875rem;
+  }
+
+  .cell .at {
+    color: var(--name);
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .cell .price {
+    grid-area: 1 / 2 / 3;
+    text-align: right;
+  }
+
+  .cell.none {
+    display: none;
+  }
+
+  .cell.best {
+    background: var(--back);
+    border-top: 0;
+  }
+
+  .add {
+    border-radius: 0;
+    justify-self: stretch;
+    order: 2147483647;
+    padding: 0.625rem;
+  }
+
+  .add span {
+    display: inline;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .page {
+    padding-top: 1.125rem;
+  }
+
+  .mine .title {
+    gap: 0.375rem;
+  }
+
+  .mine .title button {
+    padding: 0 0.75rem;
+  }
+
+  /* The search box says it well enough, so this is only for screen readers. */
+  .find > h2 {
+    clip-path: inset(50%);
+    height: 1px;
+    min-height: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .paper {
+    margin-inline: 0.5rem;
+  }
+
+  .bar {
+    align-items: center;
+    background: var(--wood);
+    border-radius: 0.5rem;
+    bottom: 0.625rem;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on-wood), transparent 70%),
+      0 0.25rem 1rem rgb(var(--shade) / 0.5);
+    color: var(--on-wood);
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.25;
+    padding: 0.5rem 0.5rem 0.5rem 0.9375rem;
+    position: sticky;
+    z-index: 2;
+  }
+
+  .bar p {
+    color: inherit;
+    flex: 1;
+  }
+
+  .bar strong {
+    display: block;
+    font-size: 1.125rem;
+  }
+
+  .bar button {
+    background: var(--on-wood);
+    border: 0;
+    color: var(--wood-dark);
+    font-weight: 600;
+  }
+
+  .toast {
+    bottom: 5.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .mine h2 {
+    width: 100%;
+  }
+}
+
+/* Groceries on the left, and the list on the right */
+@media (min-width: 48rem) {
+  main,
+  header {
+    column-gap: var(--gutter);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  main {
+    align-items: start;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 1.75rem + 2.6vw, 4rem);
+    grid-row: 1 / 3;
+  }
+
+  .board {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  main,
+  header {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+/* Keep the shelf beside a long list. */
+@media (min-width: 64rem) and (min-height: 45rem) {
+  .page:not(.searching) .find {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt li.printing,
+  .barcode.scanning::after {
+    animation: none;
+  }
+
+  .line::before {
+    transition: none;
+  }
+}
